@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SurgeonFinder.co — The Connected Surgical Ecosystem</title>
+<meta name="description" content="Find surgical specialists, navigate professional referrals and access education and practice resources in one connected platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --sf-navy:#0B2545; --sf-teal:#00A8A8; --sf-teal-ink:#007474; --sf-teal-ink-hover:#005E5E;
+  --sf-sky:#2EA8E0; --sf-ice:#E8F5FA; --sf-white:#FFFFFF;
+  --sf-ink:#132238; --sf-body:#34465B; --sf-muted:#5A6C7F; --sf-border:#D9E4EB; --sf-surface:#F7FAFC;
+  --sf-error:#B42318; --sf-success:#157347; --sf-warn-bg:#FFF6E5; --sf-warn:#7A4B00;
+  --sf-radius-sm:8px; --sf-radius-md:12px; --sf-radius-lg:20px; --sf-container:1200px;
+  --sf-shadow:0 1px 2px rgba(11,37,69,.06),0 6px 20px rgba(11,37,69,.06);
+  --sf-head:"Montserrat",Arial,sans-serif; --sf-text:"Open Sans",Arial,sans-serif;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;--s10:80px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--sf-text);font-size:16px;line-height:1.6;color:var(--sf-body);background:var(--sf-white);-webkit-font-smoothing:antialiased}
+@media(min-width:900px){body{font-size:17px}}
+h1,h2,h3,h4{font-family:var(--sf-head);color:var(--sf-navy);line-height:1.2;margin:0 0 var(--s2)}
+h1{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:600;letter-spacing:-.01em}
+h3{font-size:clamp(22px,2.2vw,26px);font-weight:600}
+h4{font-size:clamp(18px,1.6vw,21px);font-weight:600}
+p{margin:0 0 var(--s2)}
+a{color:var(--sf-teal-ink);text-underline-offset:3px}
+a:hover{color:var(--sf-teal-ink-hover)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--sf-sky);outline-offset:2px;border-radius:4px}
+.container{max-width:var(--sf-container);margin:0 auto;padding:0 var(--s3)}
+.narrow{max-width:740px}
+.eyebrow{font:600 13px/1.4 var(--sf-text);letter-spacing:.12em;text-transform:uppercase;color:var(--sf-teal-ink);margin-bottom:var(--s2);display:block}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--sf-body);max-width:62ch}
+.muted{color:var(--sf-muted)} .small{font-size:14px}
+.section{padding:var(--s10) 0}
+.section--ice{background:var(--sf-ice)} .section--surface{background:var(--sf-surface)}
+.section--navy{background:var(--sf-navy);color:#D6E2EE}.section--navy h2,.section--navy h3{color:#fff}
+.section-head{max-width:720px;margin-bottom:var(--s5)}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sf-navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Prototype banner */
+.proto{background:var(--sf-warn-bg);color:var(--sf-warn);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid #F1DDB4}
+.proto a{color:var(--sf-warn);font-weight:600}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--sf-radius-sm);font:600 16px/1 var(--sf-text);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn--primary{background:var(--sf-teal-ink);color:#fff}
+.btn--primary:hover{background:var(--sf-teal-ink-hover);color:#fff}
+.btn--navy{background:var(--sf-navy);color:#fff}.btn--navy:hover{background:#13355F;color:#fff}
+.btn--ghost{background:#fff;color:var(--sf-navy);border-color:var(--sf-border)}.btn--ghost:hover{border-color:var(--sf-navy);color:var(--sf-navy)}
+.btn--onnavy{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}.btn--onnavy:hover{border-color:#fff;color:#fff}
+.btn--sm{min-height:44px;padding:10px 16px;font-size:15px}
+.btn[disabled],.btn[aria-disabled="true"]{background:#C9D4DD;color:#5A6C7F;cursor:not-allowed;border-color:transparent}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.textlink{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.textlink::after{content:"→"}
+
+/* ===== Header ===== */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--sf-border);backdrop-filter:saturate(1.4) blur(6px)}
+.header__bar{display:flex;align-items:center;gap:var(--s3);min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--sf-navy);flex-shrink:0}
+.logo__word{font:700 20px/1 var(--sf-head);letter-spacing:-.01em}
+.logo__word span{color:var(--sf-teal-ink);font-weight:600}
+.nav{display:none;margin-left:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;text-decoration:none;color:var(--sf-ink);font:600 14.5px/1 var(--sf-text)}
+.nav a:hover{background:var(--sf-ice);color:var(--sf-navy)}
+.nav a[aria-current="page"]{color:var(--sf-teal-ink);box-shadow:inset 0 -2px 0 var(--sf-teal)}
+.header__actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:1px solid var(--sf-border);background:#fff;color:var(--sf-navy);cursor:pointer}
+.iconbtn:hover{border-color:var(--sf-navy)}
+.signin{display:none}
+.header .btn--primary{display:none}
+@media(min-width:1180px){.nav{display:block}.header__actions{margin-left:var(--s2)}.menu-toggle{display:none}.signin{display:inline-flex}.header .btn--primary{display:inline-flex}}
+@media(min-width:640px) and (max-width:1179px){.header .btn--primary{display:inline-flex}}
+.mobile-nav{display:none;border-top:1px solid var(--sf-border);background:#fff;max-height:calc(100vh - 72px);overflow:auto}
+.mobile-nav.open{display:block}
+.mobile-nav ul{list-style:none;margin:0;padding:var(--s2) var(--s3)}
+.mobile-nav li a{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--sf-border);text-decoration:none;color:var(--sf-navy);font:600 17px var(--sf-head)}
+.mobile-nav .btn-row{padding:0 var(--s3) var(--s3)}
+.searchbar{display:none;border-top:1px solid var(--sf-border);background:var(--sf-surface);padding:var(--s2) 0}
+.searchbar.open{display:block}
+
+/* Mobile persistent CTA */
+.mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex}
+.mcta .btn{flex:1;box-shadow:0 8px 24px rgba(11,37,69,.25)}
+@media(min-width:640px){.mcta{display:none}}
+@media(max-width:639px){body{padding-bottom:76px}}
+
+/* ===== Forms ===== */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.legend{font:600 14px/1.3 var(--sf-text);color:var(--sf-ink)}
+.field .hint{font-size:13.5px;color:var(--sf-muted)}
+input[type=text],input[type=email],input[type=tel],input[type=search],select,textarea{font:400 16px/1.4 var(--sf-text);color:var(--sf-ink);background:#fff;border:1.5px solid #B8C7D3;border-radius:var(--sf-radius-sm);padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sf-teal-ink);box-shadow:0 0 0 3px rgba(46,168,224,.35)}
+.field[aria-invalid="true"] input,.field[aria-invalid="true"] select{border-color:var(--sf-error)}
+.error-msg{color:var(--sf-error);font-size:14px;font-weight:600;display:none}
+.field[aria-invalid="true"] .error-msg{display:block}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--sf-teal-ink);flex-shrink:0}
+.form-grid{display:grid;gap:var(--s2)}
+@media(min-width:700px){.form-grid--2{grid-template-columns:1fr 1fr}}
+.notice{border-radius:var(--sf-radius-md);padding:var(--s2) 18px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.notice--info{background:var(--sf-ice);color:var(--sf-ink);border:1px solid #C4E3EF}
+.notice--warn{background:var(--sf-warn-bg);color:#5C3900;border:1px solid #F1DDB4}
+.notice--success{background:#E8F5EE;color:#0F5132;border:1px solid #BFE3CF}
+.notice svg{flex-shrink:0;margin-top:2px}
+
+/* Search panel */
+.search-panel{background:#fff;border:1px solid var(--sf-border);border-radius:var(--sf-radius-lg);padding:var(--s3);box-shadow:var(--sf-shadow)}
+.search-grid{display:grid;gap:var(--s2)}
+@media(min-width:760px){.search-grid{grid-template-columns:1.2fr 1fr 1fr auto;align-items:end}}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--sf-ice) 100%);padding:var(--s8) 0 var(--s10)}
+.hero__grid{display:grid;gap:var(--s6);align-items:center}
+@media(min-width:1000px){.hero__grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{max-width:16ch}
+.hero .search-panel{margin-top:var(--s4)}
+.hero__visual{position:relative;border-radius:var(--sf-radius-lg);overflow:hidden;aspect-ratio:5/4;background:var(--sf-navy);box-shadow:var(--sf-shadow)}
+.hero__visual svg{width:100%;height:100%;display:block}
+.img-note{position:absolute;left:12px;bottom:12px;background:rgba(11,37,69,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:6px}
+
+/* ===== Cards & grids ===== */
+.grid{display:grid;gap:var(--s3)}
+@media(min-width:640px){.grid--2{grid-template-columns:repeat(2,1fr)}.grid--4,.grid--3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid--3{grid-template-columns:repeat(3,1fr)}.grid--4{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);padding:var(--s3);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#A9C3D3;box-shadow:var(--sf-shadow)}
+.card h3,.card h4{margin-bottom:4px}
+.card p{margin-bottom:8px}
+.card .textlink{margin-top:auto}
+.card--feature{border-radius:var(--sf-radius-lg);padding:var(--s4)}
+.icon{width:48px;height:48px;border-radius:12px;background:var(--sf-ice);color:var(--sf-teal-ink);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.chip-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--sf-border);border-radius:999px;background:#fff;color:var(--sf-navy);font-weight:600;font-size:15px;text-decoration:none}
+.chip:hover{border-color:var(--sf-teal-ink);color:var(--sf-teal-ink)}
+button.chip{cursor:pointer;font-family:var(--sf-text)}
+.chip[aria-pressed="true"]{background:var(--sf-navy);border-color:var(--sf-navy);color:#fff}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--sf-text);padding:6px 10px;border-radius:999px;background:var(--sf-ice);color:var(--sf-navy);white-space:nowrap}
+.tag--sponsored{background:#FFF1D6;color:#6B4200;border:1px solid #EBCB8B}
+.tag--verified{background:#E3F4EA;color:#0F5132}
+.tag--unverified{background:#EEF2F5;color:#3F5164}
+.tag--sample{background:#F3E8FF;color:#5B2A86}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Steps */
+.steps{counter-reset:step;display:grid;gap:var(--s3)}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{position:relative;padding:var(--s4) var(--s3) var(--s3);background:#fff;border-radius:var(--sf-radius-md);border:1px solid var(--sf-border)}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-18px;left:var(--s3);width:40px;height:40px;border-radius:50%;background:var(--sf-navy);color:#fff;display:flex;align-items:center;justify-content:center;font:700 17px var(--sf-head)}
+
+/* Split */
+.split{display:grid;gap:var(--s6);align-items:center}
+@media(min-width:960px){.split{grid-template-columns:1fr 1fr}}
+.checklist{list-style:none;padding:0;margin:0 0 var(--s3);display:grid;gap:12px}
+.checklist li{display:flex;gap:12px;align-items:flex-start}
+.checklist li::before{content:"";width:22px;height:22px;flex-shrink:0;margin-top:2px;border-radius:50%;background:var(--sf-ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007474' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.section--navy .checklist li::before{background-color:rgba(255,255,255,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237FE0E0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")}
+.panel-illus{border-radius:var(--sf-radius-lg);overflow:hidden;background:var(--sf-ice);aspect-ratio:4/3}
+.panel-illus svg{width:100%;height:100%;display:block}
+
+/* Commercial band */
+.ad-label{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--sf-text);letter-spacing:.1em;text-transform:uppercase;color:#6B4200;margin-bottom:var(--s2)}
+.ad-label::before{content:"";width:8px;height:8px;border-radius:50%;background:#D39B2A}
+
+/* Footer */
+.footer{background:var(--sf-navy);color:#B9C8D8;padding:var(--s8) 0 var(--s4);font-size:15px}
+.footer a{color:#E2ECF5;text-decoration:none}.footer a:hover{color:#fff;text-decoration:underline}
+.footer__grid{display:grid;gap:var(--s4)}
+@media(min-width:800px){.footer__grid{grid-template-columns:1.5fr repeat(4,1fr)}}
+.footer h2{color:#fff;font-size:15px;font-weight:600;letter-spacing:.04em;margin-bottom:12px}
+.footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.footer__legal{border-top:1px solid rgba(255,255,255,.14);margin-top:var(--s6);padding-top:var(--s3);display:grid;gap:12px;font-size:13.5px}
+.emergency{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--sf-radius-md);padding:14px 16px;color:#E2ECF5}
+
+/* ===== Search results ===== */
+.results-layout{display:grid;gap:var(--s4)}
+@media(min-width:960px){.results-layout{grid-template-columns:280px 1fr}}
+.filters{background:#fff;border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);padding:var(--s3);align-self:start}
+@media(min-width:960px){.filters{position:sticky;top:96px}}
+.filters fieldset{border:0;padding:0;margin:0 0 var(--s3)}
+.filters legend{margin-bottom:10px}
+.filters .check{min-height:36px;align-items:center}
+.results-toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
+.result{display:grid;gap:var(--s2);grid-template-columns:64px 1fr;background:#fff;border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);padding:var(--s3);margin-bottom:var(--s2)}
+.result--sponsored{border-color:#EBCB8B;background:#FFFCF5}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--sf-ice);color:var(--sf-navy);display:flex;align-items:center;justify-content:center;font:700 20px var(--sf-head)}
+.result h3{font-size:20px;margin-bottom:2px}
+.result h3 a{color:var(--sf-navy);text-decoration:none}.result h3 a:hover{text-decoration:underline}
+.result__meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--sf-muted);margin:6px 0 10px}
+.result__actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding-top:var(--s2);border-top:1px solid var(--sf-border)}
+@media(min-width:700px){.result{grid-template-columns:72px 1fr auto}.result__actions{grid-column:auto;border-top:0;padding-top:0;flex-direction:column;align-items:stretch}}
+.results-group{font-size:20px;margin:var(--s3) 0 12px}
+.match{border-radius:var(--sf-radius-sm);padding:10px 14px;margin:4px 0 10px;font-size:14.5px}
+.match strong{display:block;color:var(--sf-navy);margin-bottom:4px}
+.match ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.match--full{background:#E6F4F4;border:1px solid #9FD3D3}
+.match--partial{background:var(--sf-surface);border:1px solid var(--sf-border)}
+.m-yes{color:#0B5C5C;font-weight:600}.m-no{color:var(--sf-muted)}
+.empty{text-align:center;padding:var(--s6) var(--s3);border:1px dashed #B8C7D3;border-radius:var(--sf-radius-md);background:var(--sf-surface)}
+details.disclose{border:1px solid var(--sf-border);border-radius:var(--sf-radius-sm);padding:0 16px;background:#fff;font-size:15px}
+details.disclose summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sf-navy)}
+
+/* Profile */
+.profile-head{background:linear-gradient(180deg,var(--sf-ice),#fff);padding:var(--s6) 0 var(--s4);border-bottom:1px solid var(--sf-border)}
+.profile-head__grid{display:grid;gap:var(--s3);grid-template-columns:auto 1fr;align-items:center}
+.profile-head .avatar{width:96px;height:96px;font-size:30px;background:#fff;border:1px solid var(--sf-border)}
+.profile-layout{display:grid;gap:var(--s5);padding:var(--s6) 0}
+@media(min-width:960px){.profile-layout{grid-template-columns:1fr 380px}}
+.dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:10px 18px;margin:0;font-size:15.5px}
+.dl dt{font-weight:600;color:var(--sf-ink)}.dl dd{margin:0}
+.box{border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);padding:var(--s3);margin-bottom:var(--s3);background:#fff}
+.box h2{font-size:22px}
+.sticky-col{align-self:start}
+@media(min-width:960px){.sticky-col{position:sticky;top:96px}}
+.breadcrumb{font-size:14px;margin-bottom:var(--s2)}
+.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.breadcrumb li+li::before{content:"/";margin-right:6px;color:var(--sf-muted)}
+
+/* Page hero (inner) */
+.page-hero{padding:var(--s8) 0 var(--s6);background:linear-gradient(180deg,var(--sf-ice),#fff)}
+.page-hero--navy{background:var(--sf-navy);color:#D6E2EE}
+.page-hero--navy h1{color:#fff}.page-hero--navy .eyebrow{color:#7FE0E0}.page-hero--navy .lead{color:#D6E2EE}
+.page-hero--navy a:not(.btn){color:#9FE7E7}
+
+/* Article */
+.article{max-width:740px;margin:0 auto;padding:var(--s6) var(--s3)}
+.article h2{font-size:28px;margin-top:var(--s5)}
+.byline{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px;color:var(--sf-muted);padding:var(--s2) 0;border-top:1px solid var(--sf-border);border-bottom:1px solid var(--sf-border);margin-bottom:var(--s4)}
+.refs{font-size:14.5px}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--sf-border);border-radius:var(--sf-radius-md)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--sf-border);vertical-align:top}
+th{background:var(--sf-surface);font-weight:600;color:var(--sf-ink)}
+tr:last-child td{border-bottom:0}
+code{font-size:.9em;background:var(--sf-surface);border:1px solid var(--sf-border);padding:1px 6px;border-radius:5px;color:var(--sf-navy)}
+
+/* Tabs (resources) */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--sf-border);margin-bottom:var(--s4);overflow-x:auto}
+.tabs button{font:600 15px var(--sf-text);background:none;border:0;border-bottom:3px solid transparent;padding:0 16px;min-height:48px;color:var(--sf-muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--sf-navy);border-color:var(--sf-teal)}
+
+/* Swatches (design system view) */
+.swatch{border-radius:var(--sf-radius-md);overflow:hidden;border:1px solid var(--sf-border)}
+.swatch__c{height:88px}.swatch__l{padding:10px 14px;font-size:14px;background:#fff}
+.logo-tile{border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);padding:var(--s4);display:flex;align-items:center;justify-content:center;min-height:150px}
+
+/* Stats hubs */
+.stat-hero{margin:var(--s4) 0 0;background:var(--sf-navy);color:#D6E2EE;border-radius:var(--sf-radius-lg);padding:var(--s5) var(--s4);display:grid;gap:var(--s2)}
+@media(min-width:800px){.stat-hero{grid-template-columns:auto 1fr;align-items:center;gap:var(--s5)}}
+.stat-hero__n{font:700 clamp(44px,7vw,80px)/1 var(--sf-head);color:#7FE0E0;letter-spacing:-.02em}
+.stat-hero__t{font-size:clamp(18px,2vw,22px);color:#fff;margin:0 0 8px}
+.stat-hero a{color:#9FE7E7}
+.stat{background:#fff;border:1px solid var(--sf-border);border-top:4px solid var(--sf-teal);border-radius:var(--sf-radius-md);padding:var(--s3);display:flex;flex-direction:column;gap:8px}
+.stat__n{font:700 34px/1.05 var(--sf-head);color:var(--sf-navy)}
+.stat__t{margin:0;color:var(--sf-ink)}
+.stat__src{font-size:13px;color:var(--sf-muted);margin-top:auto}
+.stat__src a{color:var(--sf-teal-ink)}
+.stat__copy{align-self:flex-start;background:none;border:0;padding:0;min-height:44px;font:600 14px var(--sf-text);color:var(--sf-teal-ink);cursor:pointer}
+.hub-card{text-decoration:none;color:inherit}
+.hub-card .stat__n{font-size:30px}
+.region-ico{width:44px;height:44px;border-radius:12px;background:var(--sf-ice);color:var(--sf-teal-ink);display:flex;align-items:center;justify-content:center}
+.region-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.bars{display:grid;gap:12px;margin:var(--s2) 0}
+.bar{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto;gap:12px;align-items:center;font-size:15px}
+.bar__track{background:var(--sf-ice);border-radius:6px;height:22px;overflow:hidden}
+.bar__fill{background:var(--sf-teal-ink);height:100%;border-radius:6px}
+.bar__v{font-weight:700;color:var(--sf-navy);min-width:56px;text-align:right}
+.disclaimer{border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);background:var(--sf-surface);padding:var(--s3);font-size:14.5px}
+.disclaimer h2{font-size:19px;margin-bottom:10px}
+.disclaimer h3{font-size:15.5px;margin:var(--s2) 0 6px;font-family:var(--sf-text);font-weight:700}
+.disclaimer ul{margin:0;padding-left:20px}
+.disclaimer li{margin-bottom:4px}
+[data-view]{display:none}[data-view].active{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SVG symbol library: original logo + outline icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sf-mark" viewBox="0 0 40 40">
+      <path d="M29 7H17.5a6.5 6.5 0 0 0 0 13h5a6.5 6.5 0 0 1 0 13H11" fill="none" stroke="#00A8A8" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="29" cy="7" r="3.6" fill="#0B2545"/>
+      <circle cx="11" cy="33" r="3.6" fill="#0B2545"/>
+      <circle cx="20" cy="20" r="2.6" fill="#2EA8E0" stroke="#fff" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="sf-mark-rev" viewBox="0 0 40 40">
+      <path d="M29 7H17.5a6.5 6.5 0 0 0 0 13h5a6.5 6.5 0 0 1 0 13H11" fill="none" stroke="#2DD0D0" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="29" cy="7" r="3.6" fill="#fff"/><circle cx="11" cy="33" r="3.6" fill="#fff"/>
+      <circle cx="20" cy="20" r="2.6" fill="#2EA8E0" stroke="#0B2545" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="sf-mark-mono" viewBox="0 0 40 40">
+      <path d="M29 7H17.5a6.5 6.5 0 0 0 0 13h5a6.5 6.5 0 0 1 0 13H11" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="29" cy="7" r="3.6" fill="currentColor"/><circle cx="11" cy="33" r="3.6" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-scope" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 13l18-8-6 16-3-7-9-1z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="r-spine" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="4" rx="1.5"/><rect x="8" y="8" width="8" height="4" rx="1.5"/><rect x="8.5" y="13.5" width="7" height="4" rx="1.5"/><path d="M12 19v3"/></symbol>
+    <symbol id="r-knee" viewBox="0 0 24 24"><path d="M9 2v8a3 3 0 0 0 3 3h0"/><path d="M15 2v7"/><path d="M12 13l-2 9M15 9a4 4 0 0 1-1 6l-1 7"/><circle cx="14.5" cy="11.5" r="1.6"/></symbol>
+    <symbol id="r-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.5-1.5A3 3 0 0 0 4 8a3 3 0 0 0 0 5 3 3 0 0 0 3 4 3 3 0 0 0 5 1z"/><path d="M12 5a3 3 0 0 1 5.5-1.5A3 3 0 0 1 20 8a3 3 0 0 1 0 5 3 3 0 0 1-3 4 3 3 0 0 1-5 1z"/><path d="M12 5v13"/></symbol>
+    <symbol id="r-jaw" viewBox="0 0 24 24"><path d="M5 5v6c0 5 3 9 7 9s7-4 7-9V5"/><path d="M5 11h3l2 3h4l2-3h3"/></symbol>
+    <symbol id="r-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 10V3.5a1.5 1.5 0 0 1 3 0V10M14 10V5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 8-7 8-3 0-4.5-2-6-5l-1.5-3a1.5 1.5 0 0 1 2.6-1.5L8 13"/></symbol>
+    <symbol id="r-ankle" viewBox="0 0 24 24"><path d="M9 2v11l-4 4v3h14v-2l-6-3V2"/><circle cx="11" cy="13" r="1.4"/></symbol>
+    <symbol id="r-foot" viewBox="0 0 24 24"><path d="M7 21c-2 0-3-2-3-5 0-4 2-6 2-9a3 3 0 0 1 6 0c0 3-1 4 0 7s1 4 0 5-3 2-5 2z"/><circle cx="15" cy="6" r="1.3"/><circle cx="17.5" cy="9" r="1.1"/><circle cx="18.5" cy="12.3" r="1"/></symbol>
+    <symbol id="r-hip" viewBox="0 0 24 24"><path d="M4 5c2 4 5 6 8 6s6-2 8-6"/><circle cx="8" cy="13" r="2.5"/><path d="M9.5 15l3 7M16 11l-1 11"/></symbol>
+    <symbol id="r-shoulder" viewBox="0 0 24 24"><circle cx="9" cy="5" r="2.5"/><path d="M4 12a6 6 0 0 1 10-4l6 3"/><circle cx="13" cy="12" r="2"/><path d="M13 14v8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  </defs>
+</svg>
+
+<div class="proto" role="note">Prototype build — all surgeons, organisations and content shown are fictional samples. Search and forms run locally and send no data. <a href="#build-notes">See build notes</a></div>
+
+<header class="header">
+  <div class="container header__bar">
+    <a class="logo" href="#home" aria-label="SurgeonFinder.co home">
+      <svg width="36" height="36" aria-hidden="true"><use href="#sf-mark"/></svg>
+      <span class="logo__word">SurgeonFinder<span>.co</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#find-a-surgeon">Find a Surgeon</a></li>
+        <li><a href="#referrals">Referrals</a></li>
+        <li><a href="#education">Learn &amp; Train</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#lifestyle">Lifestyle</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#for-surgeons">For Surgeons</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <button class="iconbtn" type="button" id="searchToggle" aria-expanded="false" aria-controls="siteSearch" aria-label="Search the site">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg>
+      </button>
+      <a class="btn btn--ghost btn--sm signin" href="#sign-in">Sign In</a>
+      <a class="btn btn--primary btn--sm" href="#find-a-surgeon">Find a Surgeon</a>
+      <button class="iconbtn menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="searchbar" id="siteSearch">
+    <form class="container" role="search" data-search-form>
+      <label class="sr-only" for="siteQ">Search specialties, procedures or articles</label>
+      <div style="display:flex;gap:10px">
+        <input type="search" id="siteQ" name="q" placeholder="Search specialties, procedures, guides…">
+        <button class="btn btn--navy" type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <ul>
+      <li><a href="#find-a-surgeon">Find a Surgeon <span aria-hidden="true">›</span></a></li>
+      <li><a href="#referrals">Referrals <span aria-hidden="true">›</span></a></li>
+      <li><a href="#education">Learn &amp; Train <span aria-hidden="true">›</span></a></li>
+      <li><a href="#products">Products <span aria-hidden="true">›</span></a></li>
+      <li><a href="#lifestyle">Lifestyle <span aria-hidden="true">›</span></a></li>
+      <li><a href="#resources">Resources <span aria-hidden="true">›</span></a></li>
+      <li><a href="#for-surgeons">For Surgeons <span aria-hidden="true">›</span></a></li>
+    </ul>
+    <div class="btn-row"><a class="btn btn--ghost" href="#sign-in" style="flex:1">Sign In</a><a class="btn btn--primary" href="#find-a-surgeon" style="flex:1">Find a Surgeon</a></div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<section data-view="home" aria-label="Home">
+  <div class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow">Surgical expertise, connected</span>
+        <h1>Find the right surgeon. Connect with confidence.</h1>
+        <p class="lead">Explore surgical specialists, useful information, professional referrals and resources in one connected platform.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#find-a-surgeon">Find a Surgeon</a>
+          <a class="btn btn--ghost" href="#for-surgeons">For Surgeons</a>
+        </div>
+        <form class="search-panel" data-search-form aria-label="Find a surgeon">
+          <div class="search-grid">
+            <div class="field"><label for="hSpec">Specialty</label>
+              <select id="hSpec" name="specialty" data-specialty-select><option value="">Any specialty</option></select></div>
+            <div class="field"><label for="hProc">Procedure or condition</label>
+              <input id="hProc" name="q" type="text" placeholder="e.g. hip replacement" autocomplete="off"></div>
+            <div class="field"><label for="hLoc">Location</label>
+              <select id="hLoc" name="location" data-location-select><option value="">Any location</option></select></div>
+            <button class="btn btn--navy" type="submit"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><use href="#i-search"/></svg>Search</button>
+          </div>
+        </form>
+        <p class="small muted" style="margin-top:12px">Not for emergencies. If you need urgent care, call 000 (Australia) or your local emergency number.</p>
+      </div>
+      <div class="hero__visual" role="img" aria-label="Illustration: a consultation between a specialist and a patient, connected by a pathway">
+        <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2545"/><stop offset="1" stop-color="#123A66"/></linearGradient></defs>
+          <rect width="500" height="400" fill="url(#hg)"/>
+          <g opacity=".18" stroke="#2EA8E0" stroke-width="1"><path d="M0 80h500M0 160h500M0 240h500M0 320h500M100 0v400M200 0v400M300 0v400M400 0v400"/></g>
+          <path d="M120 300 C120 200, 380 220, 380 110" fill="none" stroke="#00A8A8" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+          <g><circle cx="120" cy="300" r="46" fill="#E8F5FA"/><circle cx="120" cy="288" r="15" fill="#0B2545"/><path d="M94 326c6-16 16-22 26-22s20 6 26 22" fill="#0B2545"/></g>
+          <g><circle cx="380" cy="110" r="46" fill="#E8F5FA"/><circle cx="380" cy="98" r="15" fill="#0B2545"/><path d="M354 136c6-16 16-22 26-22s20 6 26 22" fill="#00A8A8"/><path d="M372 120l8 10 8-10" fill="none" stroke="#fff" stroke-width="2"/></g>
+          <circle cx="250" cy="208" r="12" fill="#2EA8E0" stroke="#fff" stroke-width="3"/>
+          <g font-family="Open Sans,Arial" font-size="14" font-weight="600" fill="#fff"><text x="62" y="372">Patient or referrer</text><text x="330" y="186">Specialist</text></g>
+          <rect x="300" y="250" width="170" height="74" rx="12" fill="#fff"/><text x="316" y="278" font-family="Open Sans,Arial" font-size="13" font-weight="700" fill="#0B2545">Registration checked</text><text x="316" y="300" font-family="Open Sans,Arial" font-size="12" fill="#5A6C7F">Source and date shown</text>
+          <circle cx="452" cy="273" r="8" fill="#157347"/><path d="M448 273l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="img-note">Placeholder illustration — replace with licensed photography</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="paths-h">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">One platform, distinct pathways</span><h2 id="paths-h">Where would you like to start?</h2></div>
+      <div class="grid grid--4">
+        <a class="card" href="#for-patients" style="text-decoration:none;color:inherit"><div class="icon"><svg><use href="#i-user"/></svg></div><h3>For Patients</h3><p>Find surgical expertise with confidence, and learn what to expect from a consultation.</p><span class="textlink">Patient pathway</span></a>
+        <a class="card" href="#for-surgeons" style="text-decoration:none;color:inherit"><div class="icon"><svg><use href="#i-scope"/></svg></div><h3>For Surgeons</h3><p>Connect. Develop. Advance. Claim your profile and access education and practice resources.</p><span class="textlink">Surgeon pathway</span></a>
+        <a class="card" href="#referrals" style="text-decoration:none;color:inherit"><div class="icon"><svg><use href="#i-link"/></svg></div><h3>For Referrers</h3><p>Better connections for informed referrals — find suitable specialists and referral requirements.</p><span class="textlink">Referrer pathway</span></a>
+        <a class="card" href="#lifestyle" style="text-decoration:none;color:inherit"><div class="icon"><svg><use href="#i-plane"/></svg></div><h3>Lifestyle &amp; Travel</h3><p>Conferences, retreats and wellbeing opportunities for the surgical community.</p><span class="textlink">Explore lifestyle</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ice" aria-labelledby="spec-h">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Specialty discovery</span><h2 id="spec-h">Browse by specialty</h2><p class="lead">Start with the area of surgery you're interested in. Each specialty page explains what the specialists do and what to ask at a consultation.</p></div>
+      <ul class="chip-list" id="specChips"></ul>
+      <h3 style="margin-top:var(--s5);font-size:20px">Browse by location</h3>
+      <ul class="chip-list" id="locChips"></ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">How SurgeonFinder works</span><h2 id="how-h">Discover. Evaluate. Contact or refer.</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Discover</h3><p>Search by specialty, procedure and location. Filters cover factual details only — such as consultation options and languages.</p></div>
+        <div class="step"><h3>Evaluate</h3><p>Review a profile's registration details, the source and date they were checked, practice locations and scope of practice.</p></div>
+        <div class="step"><h3>Contact or refer</h3><p>Send an enquiry to the practice, or follow the referral pathway. The practice responds directly to you.</p></div>
+      </div>
+      <div class="notice notice--info" style="margin-top:var(--s4)"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0"><strong>An enquiry is not a confirmed booking.</strong> The practice will contact you to discuss next steps, availability and fees. Most specialist consultations in Australia require a referral from your GP.</p></div>
+    </div>
+  </section>
+
+  <section class="section section--navy" aria-labelledby="trust-h">
+    <div class="container split">
+      <div>
+        <span class="eyebrow" style="color:#7FE0E0">Trust and transparency</span>
+        <h2 id="trust-h">How we keep listings honest</h2>
+        <p>Being listed on SurgeonFinder is not an endorsement, and paying for visibility never changes a surgeon's clinical standing. Here's what we do instead.</p>
+        <a class="btn btn--onnavy" href="#listing-policy">Read our listing policy</a>
+      </div>
+      <ul class="checklist">
+        <li><span><strong style="color:#fff">Registration checks where available.</strong> We show what was verified, against which public register, and when.</span></li>
+        <li><span><strong style="color:#fff">Clear listing standards.</strong> Profiles show factual information only — no superiority claims or unsupported ratings.</span></li>
+        <li><span><strong style="color:#fff">Sponsored means labelled.</strong> Paid placements are always marked and we explain how results are ordered.</span></li>
+        <li><span><strong style="color:#fff">Reviewed information.</strong> Patient guides are written in plain English and reviewed by qualified clinicians.</span></li>
+        <li><span><strong style="color:#fff">Easy corrections.</strong> Every profile and article has a way to report an error.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="net-h">
+    <div class="container split">
+      <div class="panel-illus" role="img" aria-label="Illustration of a surgeon profile dashboard">
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#E8F5FA"/>
+          <rect x="40" y="40" width="320" height="220" rx="14" fill="#fff" stroke="#D9E4EB"/>
+          <rect x="40" y="40" width="320" height="40" rx="14" fill="#0B2545"/><rect x="40" y="66" width="320" height="14" fill="#0B2545"/>
+          <circle cx="66" cy="60" r="8" fill="#00A8A8"/><rect x="84" y="55" width="90" height="10" rx="5" fill="#fff" opacity=".7"/>
+          <circle cx="86" cy="124" r="24" fill="#E8F5FA"/><rect x="124" y="110" width="120" height="12" rx="6" fill="#0B2545"/><rect x="124" y="130" width="80" height="10" rx="5" fill="#D9E4EB"/>
+          <rect x="262" y="112" width="74" height="24" rx="12" fill="#E3F4EA"/><text x="273" y="128" font-size="11" font-family="Open Sans,Arial" font-weight="700" fill="#0F5132">Verified</text>
+          <rect x="62" y="170" width="130" height="64" rx="10" fill="#F7FAFC" stroke="#D9E4EB"/><rect x="74" y="184" width="60" height="8" rx="4" fill="#617386"/><rect x="74" y="202" width="90" height="16" rx="4" fill="#00A8A8"/>
+          <rect x="206" y="170" width="130" height="64" rx="10" fill="#F7FAFC" stroke="#D9E4EB"/><rect x="218" y="184" width="70" height="8" rx="4" fill="#617386"/><rect x="218" y="202" width="60" height="16" rx="4" fill="#2EA8E0"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Professional network</span>
+        <h2 id="net-h">A professional destination for surgeons</h2>
+        <ul class="checklist">
+          <li>Claim your free profile and keep practice details accurate</li>
+          <li>Manage enquiries and referral information in one place</li>
+          <li>Find CPD, courses and conferences</li>
+          <li>Connect with surgical technology and practice service providers</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--navy" href="#for-surgeons">Claim your profile</a><a class="btn btn--ghost" href="#education">Browse education</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="res-h">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Education &amp; resources</span><h2 id="res-h">Guides for patients, insights for professionals</h2></div>
+      <div class="grid grid--4">
+        <article class="card"><div class="tags"><span class="tag">Patient guide</span></div><h3 style="font-size:20px"><a href="#article-sample">How to choose a surgeon: questions to ask</a></h3><p class="small muted">Sample article · Reviewed by a qualified clinician</p></article>
+        <article class="card"><div class="tags"><span class="tag">Sports injuries</span></div><h3 style="font-size:20px"><a href="#guide-acl-tear-without-surgery">Can an ACL tear heal without surgery?</a></h3><p class="small muted">Patient guide · Draft</p></article>
+        <article class="card"><div class="tags"><span class="tag">Recovery &amp; aftercare</span></div><h3 style="font-size:20px"><a href="#guide-knee-replacement-recovery">Knee replacement recovery timeline</a></h3><p class="small muted">Patient guide · Draft</p></article>
+        <article class="card"><div class="tags"><span class="tag">Stats hub</span></div><h3 style="font-size:20px"><a href="#stats">The numbers behind surgical care, by body region</a></h3><p class="small muted">9 sourced stats hubs · Free to cite</p></article>
+        <article class="card" hidden><div class="tags"><span class="tag">Surgeon insights</span></div><h3 style="font-size:20px"><a href="#resources">Practice management: reducing enquiry response times</a></h3><p class="small muted">Sample professional article</p></article>
+        <article class="card" hidden><div class="tags"><span class="tag">CPD &amp; events</span></div><h3 style="font-size:20px"><a href="#education">Planning your CPD year</a></h3><p class="small muted">Sample · Courses, conferences, workshops</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="com-h">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Products &amp; lifestyle</span><h2 id="com-h">For the surgical community</h2><p class="muted">These sections include commercial partners. Partner content is always labelled and kept separate from patient information and editorial content.</p></div>
+      <div class="grid grid--2">
+        <div class="card card--feature"><p class="ad-label">Commercial section</p><div class="icon"><svg><use href="#i-box"/></svg></div><h3>Products &amp; Solutions</h3><p>Surgical equipment, technology and practice-management services from listed suppliers.</p><a class="textlink" href="#products">Explore products</a></div>
+        <div class="card card--feature"><p class="ad-label">Commercial section</p><div class="icon"><svg><use href="#i-plane"/></svg></div><h3>Lifestyle &amp; Wellbeing</h3><p>Conference travel, retreats and wellbeing resources. Leisure content — not clinical advice.</p><a class="textlink" href="#lifestyle">Explore lifestyle</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= FIND A SURGEON (results) ================= -->
+<section data-view="find-a-surgeon" aria-labelledby="fas-h">
+  <div class="page-hero" style="padding-bottom:var(--s4)">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li aria-current="page">Find a Surgeon</li></ol></nav>
+      <h1 id="fas-h" style="font-size:clamp(30px,4vw,44px)">Find a surgeon</h1>
+      <form class="search-panel" id="resultsSearch" data-search-form aria-label="Refine search">
+        <div class="search-grid">
+          <div class="field"><label for="rSpec">Specialty</label><select id="rSpec" name="specialty" data-specialty-select><option value="">Any specialty</option></select></div>
+          <div class="field"><label for="rProc">Procedure or condition</label><input id="rProc" name="q" type="text" placeholder="e.g. knee arthroscopy" autocomplete="off"></div>
+          <div class="field"><label for="rLoc">Location</label><select id="rLoc" name="location" data-location-select><option value="">Any location</option></select></div>
+          <button class="btn btn--navy" type="submit">Update results</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="container" style="padding-top:var(--s4);padding-bottom:var(--s8)">
+    <div class="results-layout">
+      <aside class="filters" aria-label="Filters">
+        <h2 style="font-size:19px">Filters</h2>
+        <fieldset><legend class="legend">Consultation options</legend>
+          <label class="check"><input type="checkbox" name="mode" value="In person"> In person</label>
+          <label class="check"><input type="checkbox" name="mode" value="Telehealth"> Telehealth</label>
+        </fieldset>
+        <fieldset><legend class="legend">Languages spoken <span class="muted small">(where verified)</span></legend><div id="langFilters"></div></fieldset>
+        <fieldset><legend class="legend">Listing status</legend>
+          <label class="check"><input type="checkbox" name="verified" value="1"> Registration verified</label>
+        </fieldset>
+        <button class="btn btn--ghost btn--sm" type="button" id="resetFilters" style="width:100%">Reset all filters</button>
+      </aside>
+      <div>
+        <div class="results-toolbar">
+          <p id="resultCount" aria-live="polite" style="margin:0;font-weight:600;color:var(--sf-ink)"></p>
+          <div class="field" style="flex-direction:row;align-items:center;gap:10px"><label for="sortBy" style="white-space:nowrap">Sort by</label>
+            <select id="sortBy" style="width:auto"><option value="relevance">Relevance</option><option value="name">Name (A–Z)</option></select></div>
+        </div>
+        <details class="disclose" style="margin-bottom:var(--s3)"><summary>How results are ordered</summary>
+          <p>Profiles that meet every criterion you chose are highlighted as <strong>Matches your search</strong>, with the reasons listed. Profiles that meet some criteria appear under <strong>Partial matches</strong>, ordered by how many they meet, with the missing ones shown. Matching uses factual details only (specialty, procedures, location, consultation options, languages and verification status), never reviews, outcomes or payment. Up to one <strong>Sponsored</strong> listing may appear at the top; it is a paid placement, is always labelled, and must still match your search. Payment does not affect organic ordering and is not an indication of clinical quality. <a href="#listing-policy">Listing policy</a></p>
+        </details>
+        <div id="results"></div>
+        <div class="notice notice--warn small" style="margin-top:var(--s3)"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0"><strong>Prototype data.</strong> These are fictional sample profiles used to demonstrate the layout. A live build requires a verified practitioner data source (see build notes).</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SURGEON PROFILE ================= -->
+<section data-view="profile" aria-labelledby="pf-name">
+  <div class="profile-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#find-a-surgeon">Find a Surgeon</a></li><li aria-current="page" id="pf-crumb"></li></ol></nav>
+      <div class="profile-head__grid">
+        <div class="avatar" id="pf-avatar" aria-hidden="true"></div>
+        <div>
+          <div class="tags" style="margin-bottom:8px"><span class="tag tag--sample">Sample profile — fictional</span><span id="pf-status"></span></div>
+          <h1 id="pf-name" style="font-size:clamp(28px,4vw,40px);margin-bottom:4px"></h1>
+          <p id="pf-title" style="margin:0;font-size:18px"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container profile-layout">
+    <div>
+      <section class="box" aria-labelledby="pf-reg-h"><h2 id="pf-reg-h">Registration</h2>
+        <dl class="dl" id="pf-reg"></dl>
+        <details class="disclose" style="margin-top:var(--s2)"><summary>What “verified” means</summary><p>We checked that the practitioner's registration and specialty listed here match the public national register on the date shown. Verification does not assess clinical skill, outcomes or suitability for your situation, and is not an endorsement.</p></details>
+      </section>
+      <section class="box" aria-labelledby="pf-scope-h"><h2 id="pf-scope-h">Scope of practice</h2><p class="muted small">Provided by the practice. Factual areas of practice only.</p><ul id="pf-scope"></ul></section>
+      <section class="box" aria-labelledby="pf-bio-h"><h2 id="pf-bio-h">About</h2><p id="pf-bio"></p>
+        <dl class="dl" id="pf-more"></dl></section>
+      <section class="box" aria-labelledby="pf-loc-h"><h2 id="pf-loc-h">Practice locations</h2><div id="pf-locs" class="grid grid--2"></div></section>
+      <p class="small">Something wrong on this profile? <a href="#contact">Report a correction</a>. Practitioners can <a href="#for-surgeons">claim and update their profile</a>.</p>
+    </div>
+    <aside class="sticky-col" aria-labelledby="enq-h">
+      <div class="box" style="border-color:var(--sf-teal);box-shadow:var(--sf-shadow)">
+        <h2 id="enq-h">Contact the practice</h2>
+        <p class="small">Send a short enquiry. The practice will respond directly — this is <strong>not a confirmed booking</strong>.</p>
+        <form id="enquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field" data-req><label for="eName">Your name</label><input id="eName" name="name" type="text" autocomplete="name" required><span class="error-msg">Please enter your name.</span></div>
+            <div class="field" data-req><label for="eEmail">Email</label><input id="eEmail" name="email" type="email" autocomplete="email" required><span class="error-msg">Please enter a valid email address.</span></div>
+            <div class="field"><label for="ePhone">Phone <span class="muted">(optional)</span></label><input id="ePhone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="eType">Enquiry about</label><select id="eType" name="type"><option>Booking a consultation</option><option>Referral requirements</option><option>Fees and payment options</option><option>Other practice question</option></select></div>
+            <div class="field"><label for="eMsg">Message <span class="muted">(optional)</span></label><textarea id="eMsg" name="msg" aria-describedby="eMsgHint"></textarea><span class="hint" id="eMsgHint">Please don't include detailed medical history. The practice will ask for clinical information through their own secure process.</span></div>
+            <div class="field" data-req><label class="check"><input type="checkbox" id="eConsent" required> <span>I agree that my contact details are shared with this practice so they can respond. <a href="#privacy">Privacy policy</a></span></label><span class="error-msg">Consent is needed to send your enquiry.</span></div>
+            <button class="btn btn--primary" type="submit" style="width:100%">Send enquiry</button>
+          </div>
+        </form>
+        <div id="enquiryDone" class="notice notice--success" hidden tabindex="-1"><p style="margin:0"><strong>Prototype: enquiry not sent.</strong> In the live site, the practice would receive your contact details and you'd get a confirmation email explaining expected response times.</p></div>
+        <p class="small muted" style="margin-top:var(--s2);margin-bottom:0" id="pf-phone"></p>
+      </div>
+      <div class="notice notice--info small"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0">SurgeonFinder does not provide medical advice and is not an emergency service. In an emergency call 000.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= FOR PATIENTS ================= -->
+<section data-view="for-patients" aria-labelledby="pt-h">
+  <div class="page-hero"><div class="container">
+    <span class="eyebrow">For patients</span><h1 id="pt-h">Find surgical expertise with confidence.</h1>
+    <p class="lead">Clear information about surgical specialties, what to look for in a surgeon, and how to contact a practice — in plain English.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#find-a-surgeon">Find a Surgeon</a><a class="btn btn--ghost" href="#resources">Read patient guides</a></div>
+  </div></div>
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>Before you search</h2></div>
+    <div class="grid grid--3">
+      <div class="card"><div class="icon"><svg><use href="#i-user"/></svg></div><h3>Talk to your GP</h3><p>In Australia, a GP referral is usually needed to see a specialist and claim Medicare rebates. Your GP can also suggest suitable specialists.</p></div>
+      <div class="card"><div class="icon"><svg><use href="#i-shield"/></svg></div><h3>Check registration</h3><p>Every profile shows whether registration was verified, against which public register and when. You can also check the register yourself.</p></div>
+      <div class="card"><div class="icon"><svg><use href="#i-book"/></svg></div><h3>Prepare questions</h3><p>Ask about experience with your procedure, alternatives, risks, recovery and costs. Our guides include question lists.</p></div>
+    </div>
+  </div></section>
+  <section class="section section--ice"><div class="container narrow">
+    <h2>What SurgeonFinder is — and isn't</h2>
+    <ul class="checklist">
+      <li>A way to discover surgeons and practices and understand the information they've provided</li>
+      <li>Not a recommendation engine — we don't rank surgeons by clinical quality</li>
+      <li>Not a booking service — practices confirm appointments directly with you</li>
+      <li>Not medical advice or an emergency service</li>
+    </ul>
+  </div></section>
+</section>
+
+<!-- ================= REFERRALS ================= -->
+<section data-view="referrals" aria-labelledby="ref-h">
+  <div class="page-hero page-hero--navy"><div class="container">
+    <span class="eyebrow">For GPs and referring clinicians</span><h1 id="ref-h">Better connections for informed referrals.</h1>
+    <p class="lead">Find suitable specialists, see each practice's referral requirements, and hand off referrals through a secure clinical pathway.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#find-a-surgeon">Find a specialist</a><a class="btn btn--onnavy" href="#referral-interest">Register as a referrer</a></div>
+  </div></div>
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>How the referral pathway works</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Find a suitable specialist</h3><p>Search by specialty, procedure and location. Profiles show consultation options, hospital affiliations and practice-specific referral requirements.</p></div>
+      <div class="step"><h3>Verify the clinical pathway</h3><p>Check what the practice needs — referral letter, imaging, investigations — and confirm referrer identity where required.</p></div>
+      <div class="step"><h3>Secure handoff</h3><p>Referral details are sent only via a secure, reviewed clinical channel. You can track non-sensitive status: received, acknowledged, contacted.</p></div>
+    </div>
+  </div></section>
+  <section class="section section--surface"><div class="container split">
+    <div>
+      <h2>Clinical details stay in clinical systems</h2>
+      <p>Referral letters and patient information contain sensitive health information. They will never be collected through ordinary web forms or shared with analytics or advertising tools.</p>
+      <div class="notice notice--warn"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-lock"/></svg><p style="margin:0"><strong>Secure referral sending is not yet available.</strong> Until it launches, please use your existing secure messaging system (for example, your practice's secure messaging provider) to send referrals to the practice directly.</p></div>
+    </div>
+    <div class="box" id="referral-interest" style="margin:0">
+      <h3>Register your interest as a referrer</h3>
+      <p class="small">We'll contact you when secure referrals launch. Professional contact details only — <strong>no patient information</strong>.</p>
+      <form id="refForm" novalidate><div class="form-grid">
+        <div class="field" data-req><label for="rfName">Full name</label><input id="rfName" type="text" autocomplete="name" required><span class="error-msg">Please enter your name.</span></div>
+        <div class="field" data-req><label for="rfRole">Role</label><select id="rfRole" required><option value="">Select…</option><option>General practitioner</option><option>Specialist</option><option>Allied health</option><option>Practice manager</option></select><span class="error-msg">Please choose your role.</span></div>
+        <div class="field" data-req><label for="rfEmail">Work email</label><input id="rfEmail" type="email" autocomplete="email" required><span class="error-msg">Please enter a valid email address.</span></div>
+        <button class="btn btn--navy" type="submit">Register interest</button>
+      </div></form>
+      <div class="notice notice--success" hidden tabindex="-1" id="refDone"><p style="margin:0"><strong>Prototype: nothing was sent.</strong> The live form would add you to the referrer waitlist and send a confirmation.</p></div>
+    </div>
+  </div></section>
+</section>
+
+<!-- ================= FOR SURGEONS ================= -->
+<section data-view="for-surgeons" aria-labelledby="fs-h">
+  <div class="page-hero page-hero--navy"><div class="container">
+    <span class="eyebrow">For surgeons</span><h1 id="fs-h">Connect. Develop. Advance.</h1>
+    <p class="lead">Claim your free profile, keep your practice information accurate, and access education, events and practice resources — all in one professional destination.</p>
+    <div class="btn-row"><a class="btn btn--primary" href="#claim">Claim your profile</a><a class="btn btn--onnavy" href="#education">Explore education</a></div>
+  </div></div>
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>How claiming works</h2></div>
+    <div class="grid grid--4">
+      <div class="card"><div class="icon"><svg><use href="#i-search"/></svg></div><h4>1. Find or create</h4><p>Search for your existing listing or start a new one.</p></div>
+      <div class="card"><div class="icon"><svg><use href="#i-shield"/></svg></div><h4>2. Verify</h4><p>Confirm your identity and we check your registration against the public register.</p></div>
+      <div class="card"><div class="icon"><svg><use href="#i-edit"/></svg></div><h4>3. Complete</h4><p>Add practice locations, consultation options, languages and scope of practice.</p></div>
+      <div class="card"><div class="icon"><svg><use href="#i-cal"/></svg></div><h4>4. Manage</h4><p>Receive enquiries, update details and access professional resources.</p></div>
+    </div>
+  </div></section>
+  <section class="section section--ice"><div class="container">
+    <div class="section-head"><h2>Free listing and optional tools</h2><p class="muted">Paid tools and sponsored visibility are optional. Neither is an endorsement or an indicator of clinical quality, and neither changes your verification status.</p></div>
+    <div class="table-wrap"><table>
+      <caption class="sr-only">Comparison of free profile, practice tools and sponsored placement</caption>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Free profile</th><th scope="col">Practice tools <span class="muted">(optional, paid)</span></th><th scope="col">Sponsored placement <span class="muted">(optional, paid)</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Verified registration display</th><td>✓ Included</td><td>✓ Included</td><td>✓ Included</td></tr>
+        <tr><th scope="row">Practice locations, languages, consultation options</th><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><th scope="row">Enquiry notifications</th><td>Email</td><td>Dashboard, team inbox, response tracking</td><td>—</td></tr>
+        <tr><th scope="row">Practice analytics (aggregate)</th><td>—</td><td>✓</td><td>—</td></tr>
+        <tr><th scope="row">Labelled placement above matching results</th><td>—</td><td>—</td><td>✓ Always marked “Sponsored”</td></tr>
+        <tr><th scope="row">Effect on organic ranking</th><td colspan="3">None. Organic ordering is based on search relevance only.</td></tr>
+      </tbody></table></div>
+    <p class="small muted" style="margin-top:12px">Pricing to be confirmed. Pay-per-referral or fee-sharing arrangements are not offered.</p>
+  </div></section>
+  <section class="section" id="claim" aria-labelledby="claim-h"><div class="container narrow">
+    <h2 id="claim-h">Start your claim</h2>
+    <p>Takes about 5 minutes. You'll verify your identity in the next step.</p>
+    <form id="claimForm" novalidate class="box"><div class="form-grid form-grid--2">
+      <div class="field" data-req><label for="cName">Full name as registered</label><input id="cName" type="text" autocomplete="name" required><span class="error-msg">Please enter your name.</span></div>
+      <div class="field" data-req><label for="cReg">Registration number</label><input id="cReg" type="text" required aria-describedby="cRegHint"><span class="hint" id="cRegHint">e.g. your national practitioner registration number</span><span class="error-msg">Please enter your registration number.</span></div>
+      <div class="field" data-req><label for="cSpec">Specialty</label><select id="cSpec" data-specialty-select required><option value="">Select…</option></select><span class="error-msg">Please choose a specialty.</span></div>
+      <div class="field" data-req><label for="cEmail">Work email</label><input id="cEmail" type="email" autocomplete="email" required><span class="error-msg">Please enter a valid email address.</span></div>
+    </div>
+    <div class="field" data-req style="margin-top:var(--s2)"><label class="check"><input type="checkbox" required> <span>I confirm I am the practitioner named, or authorised to act for them, and agree to the <a href="#listing-policy">listing policy</a>.</span></label><span class="error-msg">Please confirm to continue.</span></div>
+    <button class="btn btn--navy" type="submit" style="margin-top:var(--s3)">Continue to verification</button></form>
+    <div class="notice notice--success" hidden tabindex="-1" id="claimDone"><p style="margin:0"><strong>Prototype: no data sent.</strong> Live: identity verification (e.g. a document check service) and an automated registration check would follow before your profile is published.</p></div>
+  </div></section>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section data-view="education" aria-labelledby="ed-h">
+  <div class="page-hero"><div class="container">
+    <span class="eyebrow">Learn &amp; Train</span><h1 id="ed-h">CPD, courses and conferences</h1>
+    <p class="lead">Professional development opportunities for surgeons and surgical teams, from accredited providers.</p>
+  </div></div>
+  <section class="section" style="padding-top:var(--s4)"><div class="container">
+    <ul class="chip-list" style="margin-bottom:var(--s4)" aria-label="Categories"><li><a class="chip" href="#education">Courses</a></li><li><a class="chip" href="#education">CPD activities</a></li><li><a class="chip" href="#education">Conferences</a></li><li><a class="chip" href="#education">Workshops</a></li></ul>
+    <div class="grid grid--3" id="eduCards"></div>
+    <p class="small muted" style="margin-top:var(--s3)">Listings are provided by education partners. Where a provider pays for listing or we earn a referral fee, it's disclosed on the card. CPD accreditation is confirmed by the provider — check with your college.</p>
+  </div></section>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section data-view="products" aria-labelledby="pr-h">
+  <div class="page-hero"><div class="container">
+    <p class="ad-label">Commercial section · Supplier listings</p>
+    <h1 id="pr-h">Products &amp; Solutions</h1>
+    <p class="lead">Surgical technology, equipment, services and practice resources from listed suppliers. For healthcare professionals.</p>
+  </div></div>
+  <section class="section" style="padding-top:var(--s4)"><div class="container">
+    <div class="notice notice--info" style="margin-bottom:var(--s4)"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0">Suppliers pay to list here. SurgeonFinder does not test or endorse products. Product information is supplied by the vendor.</p></div>
+    <h2 style="font-size:24px">Surgical equipment</h2>
+    <div class="grid grid--3" style="margin-bottom:var(--s6)" id="prodCards"></div>
+    <h2 style="font-size:24px">Practice solutions</h2>
+    <div class="grid grid--3" id="solCards"></div>
+  </div></section>
+</section>
+
+<!-- ================= LIFESTYLE ================= -->
+<section data-view="lifestyle" aria-labelledby="ls-h">
+  <div class="page-hero"><div class="container">
+    <p class="ad-label">Commercial section · Travel &amp; wellbeing partners</p>
+    <h1 id="ls-h">Lifestyle &amp; Wellbeing</h1>
+    <p class="lead">Conference travel, retreats and wellbeing resources for surgeons and surgical teams.</p>
+  </div></div>
+  <section class="section" style="padding-top:var(--s4)"><div class="container">
+    <div class="notice notice--warn" style="margin-bottom:var(--s4)"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0">Lifestyle listings are leisure and professional travel content from partners. They are not medical or clinical advice, and are not offers of medical treatment abroad.</p></div>
+    <div class="grid grid--3" id="lifeCards"></div>
+  </div></section>
+</section>
+
+<!-- ================= RESOURCES HUB ================= -->
+<section data-view="resources" aria-labelledby="rs-h">
+  <div class="page-hero"><div class="container">
+    <span class="eyebrow">Resource hub</span><h1 id="rs-h">Guides and insights</h1>
+    <p class="lead">Plain-English patient guides, and professional editorial for surgeons — kept separate so each audience finds what's meant for them.</p>
+    <a class="btn btn--navy" href="#stats">Explore the surgical stats hubs</a>
+  </div></div>
+  <section class="section" style="padding-top:var(--s4)"><div class="container">
+    <div class="tabs" role="tablist" aria-label="Audience">
+      <button role="tab" id="tab-pat" aria-selected="true" aria-controls="panel-pat">Patient guides</button>
+      <button role="tab" id="tab-sur" aria-selected="false" aria-controls="panel-sur" tabindex="-1">Surgeon insights</button>
+    </div>
+    <div role="tabpanel" id="panel-pat" aria-labelledby="tab-pat">
+      <div style="display:flex;flex-wrap:wrap;gap:var(--s2);align-items:end;margin-bottom:var(--s3)">
+        <div class="field" style="flex:1 1 260px"><label for="guideQ">Search patient guides</label><input id="guideQ" type="search" placeholder="e.g. ACL, rotator cuff, recovery"></div>
+      </div>
+      <div class="chip-list" id="guideCats" role="group" aria-label="Filter by topic" style="margin-bottom:var(--s3)"></div>
+      <p id="guideCount" class="small muted" aria-live="polite"></p>
+      <div class="grid grid--3" id="patGuides"></div>
+    </div>
+    <div role="tabpanel" id="panel-sur" aria-labelledby="tab-sur" hidden><div class="grid grid--3" id="surGuides"></div></div>
+  </div></section>
+</section>
+
+<!-- ================= ARTICLE ================= -->
+<section data-view="article-sample" aria-labelledby="ar-h">
+  <article class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#resources">Resources</a></li><li>Patient guides</li></ol></nav>
+    <div class="tags" style="margin-bottom:12px"><span class="tag">Patient guide</span><span class="tag tag--sample">Sample content</span></div>
+    <h1 id="ar-h" style="font-size:clamp(30px,4vw,44px)">How to choose a surgeon: questions to ask</h1>
+    <div class="byline"><span>Written by <strong>Sample Author</strong>, health writer</span><span>Medically reviewed by <strong>Sample Reviewer</strong>, FRACS (placeholder)</span><span>Published 1 Nov 2026 · Updated 12 Nov 2026</span></div>
+    <p class="lead">Choosing a surgeon is a personal decision. This guide explains what information to look for and which questions can help you decide — it isn't a substitute for advice from your GP or specialist.</p>
+    <h2>Start with your GP</h2>
+    <p>Your GP knows your health history and can recommend specialists suited to your situation. In Australia, you generally need a referral to see a specialist and receive Medicare rebates.</p>
+    <h2>Check registration</h2>
+    <p>All surgeons practising in Australia must be registered. A <em>specialist registration</em> means the practitioner has met the requirements to be recognised in a particular specialty. You can check any practitioner on the public national register.</p>
+    <h2>Questions to ask at your consultation</h2>
+    <ul>
+      <li>How often do you perform this procedure?</li>
+      <li>What are the alternatives, including non-surgical options?</li>
+      <li>What are the main risks, and how are they managed?</li>
+      <li>What does recovery usually involve, and how long does it take?</li>
+      <li>What are the expected costs, and what might I pay out of pocket?</li>
+    </ul>
+    <div class="notice notice--info"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0">This information is general and does not replace medical advice. If you have symptoms that worry you, talk to your doctor. In an emergency, call 000.</p></div>
+    <h2>Sources</h2>
+    <ol class="refs"><li>[Placeholder] National practitioner register — public search guidance.</li><li>[Placeholder] Specialist college patient information.</li><li>[Placeholder] Government health information service.</li></ol>
+    <p class="small muted">Found an error? <a href="#contact">Report a correction</a> · <a href="#editorial-policy">Editorial policy</a></p>
+  </article>
+</section>
+
+<!-- ================= STATS HUBS: INDEX ================= -->
+<section data-view="stats" aria-labelledby="st-h">
+  <div class="page-hero page-hero--navy"><div class="container">
+    <span class="eyebrow">Surgical statistics hubs</span>
+    <h1 id="st-h">The numbers behind surgical care, by body region</h1>
+    <p class="lead">Sourced, plain-English statistics on the injuries and conditions that most often lead people to a surgeon. Free to cite and share with a link back.</p>
+    <p class="small" style="color:#B9C8D8;margin:0">Every figure links to its original source · Sources checked 16 November 2026</p>
+  </div></div>
+  <section class="section" style="padding-top:var(--s5)"><div class="container">
+    <div class="grid grid--3" id="hubCards"></div>
+    <div class="sf-disclaimer-slot" style="margin-top:var(--s6)"></div>
+  </div></section>
+</section>
+
+<!-- ================= STATS HUB (template) ================= -->
+<section data-view="stats-hub" aria-labelledby="sh-title">
+  <div class="page-hero" style="padding-bottom:var(--s4)"><div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#resources">Resources</a></li><li><a href="#stats">Stats hubs</a></li><li id="sh-crumb" aria-current="page"></li></ol></nav>
+    <span class="eyebrow" id="sh-eyebrow"></span>
+    <h1 id="sh-title" style="font-size:clamp(30px,4.4vw,48px)"></h1>
+    <p class="lead" id="sh-intro"></p>
+  </div></div>
+  <div class="container" style="padding-bottom:var(--s8)">
+    <figure class="stat-hero" id="sh-hero"></figure>
+    <h2 style="font-size:24px;margin-top:var(--s5)">Key statistics</h2>
+    <div class="grid grid--3" id="sh-stats"></div>
+    <div id="sh-chart"></div>
+    <div class="box" style="background:var(--sf-ice);border-color:#C4E3EF;margin-top:var(--s4)"><h2 style="font-size:20px;margin:0 0 8px">What this means</h2><p id="sh-context" style="margin:0"></p></div>
+    <div id="sh-guides"></div>
+    <section class="box" aria-labelledby="use-h" style="margin-top:var(--s4)">
+      <h2 id="use-h" style="font-size:20px;margin:0 0 6px">Use this data</h2>
+      <p class="small muted">Journalists, educators and health writers are welcome to cite these statistics. Please link to this page and to the original source.</p>
+      <div class="form-grid form-grid--2">
+        <div class="field"><label for="sh-cite">Citation</label><textarea id="sh-cite" readonly rows="3"></textarea><button class="btn btn--ghost btn--sm" type="button" data-copy="sh-cite">Copy citation</button></div>
+        <div class="field"><label for="sh-embed">Embed the headline stat (HTML)</label><textarea id="sh-embed" readonly rows="3"></textarea><button class="btn btn--ghost btn--sm" type="button" data-copy="sh-embed">Copy embed code</button></div>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Links use the planned production address <code>surgeonfinder.co/stats/…</code>, which will go live when the site launches.</p>
+    </section>
+    <section aria-labelledby="src-h" style="margin-top:var(--s4)"><h2 id="src-h" style="font-size:20px">Sources</h2><ol class="refs" id="sh-sources"></ol>
+      <p class="small muted">Figures are reported as published by each source. Studies use different definitions, populations and time periods, so numbers from different sources shouldn't be directly compared.</p></section>
+    <div class="sf-disclaimer-slot" style="margin-top:var(--s4)"></div>
+    <div class="box" style="margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between"><div><h2 style="font-size:20px;margin:0 0 4px">Explore other body regions</h2><p class="small muted" style="margin:0" id="sh-others"></p></div><a class="btn btn--navy" href="#stats">All stats hubs</a></div>
+  </div>
+</section>
+
+<!-- ================= PATIENT GUIDE (template) ================= -->
+<section data-view="guide" aria-labelledby="gd-title">
+  <article class="article">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#resources">Resources</a></li><li id="gd-crumb"></li></ol></nav>
+    <div class="tags" style="margin-bottom:12px" id="gd-tags"></div>
+    <h1 id="gd-title" style="font-size:clamp(30px,4vw,44px)"></h1>
+    <div class="byline"><span>Written by <strong>SurgeonFinder editorial team</strong></span><span id="gd-review"></span><span>Updated 16 Nov 2026</span><span id="gd-mins"></span></div>
+    <div class="notice notice--info" role="note" style="margin-bottom:var(--s3)"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0"><strong>General information only.</strong> This article isn't medical advice. Please talk to your doctor or surgeon about your own situation before making any decisions about your health or treatment.</p></div>
+    <p class="lead" id="gd-sum"></p>
+    <div id="gd-urgent"></div>
+    <div id="gd-body"></div>
+    <div class="box" style="background:var(--sf-ice);border-color:#C4E3EF;margin-top:var(--s4)"><h2 style="font-size:22px;margin-top:0">Questions to ask your doctor</h2><ul id="gd-q" style="margin-bottom:0"></ul></div>
+    <aside class="disclaimer" aria-labelledby="gd-disc-h" style="margin-top:var(--s4)"><h2 id="gd-disc-h">Medical disclaimer</h2>
+    <ul>
+      <li><strong>General information only.</strong> The content on this page is general health information. It is not medical advice and is not a substitute for a consultation, diagnosis or treatment from a qualified health professional.</li>
+      <li><strong>Consult your doctor or surgeon.</strong> Everyone's situation is different. Always talk to your GP, specialist or surgeon about your symptoms, test results and treatment options, and before starting, stopping or changing any treatment.</li>
+      <li><strong>Sources.</strong> Facts on this page are drawn from the published sources listed below. Figures describe groups of people and can't predict what will happen to any individual.</li>
+      <li><strong>No endorsement.</strong> SurgeonFinder.co doesn't recommend or endorse any particular practitioner, treatment or product.</li>
+      <li><strong>Emergencies.</strong> If you have a medical emergency, call 000 in Australia (or your local emergency number) or go to your nearest emergency department.</li>
+    </ul></aside>
+    <div class="box" style="margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between"><div><h2 style="font-size:20px;margin:0 0 4px">Looking for an orthopaedic surgeon?</h2><p class="small muted" style="margin:0">Search by location, consultation options and languages.</p></div><a class="btn btn--primary" href="#find-a-surgeon" data-spec="Orthopaedic surgery">Find a Surgeon</a></div>
+    <h2 style="font-size:22px">Sources</h2><div id="gd-src"></div>
+    <h2 style="font-size:22px">Related guides</h2><div class="grid grid--3" id="gd-related"></div>
+    <p class="small muted" style="margin-top:var(--s4)">Found an error? <a href="#contact">Report a correction</a> · <a href="#editorial-policy">Editorial policy</a></p>
+  </article>
+</section>
+
+<!-- ================= LISTING / EDITORIAL / PRIVACY / CONTACT / SIGN-IN ================= -->
+<section data-view="listing-policy" aria-labelledby="lp-h"><div class="article">
+  <span class="tag tag--sample">Draft — requires legal review</span>
+  <h1 id="lp-h" style="font-size:clamp(30px,4vw,42px);margin-top:12px">Listing policy</h1>
+  <h2>What appears on a profile</h2><p>Factual information provided by the practitioner or practice, and registration details checked against public registers where available. We show the source and date of each check.</p>
+  <h2>What doesn't</h2><p>Claims of being “the best”, guaranteed outcomes, unsupported ratings, fabricated reviews or testimonials, or anything implying SurgeonFinder endorses a practitioner.</p>
+  <h2>Sponsored placements</h2><p>Paid placements are always labelled “Sponsored”, must match the user's search, and never affect organic ordering or verification status.</p>
+  <h2>Match highlights</h2><p>A “Matches your search” highlight means a profile's factual details fit the criteria the user selected, and each highlight lists those criteria. Highlights cannot be purchased, are never applied to sponsored placements, and are not recommendations or a measure of clinical quality.</p>
+  <h2>Corrections</h2><p>Anyone can report an error on a profile. We review reports and update or remove information where needed.</p>
+</div></section>
+<section data-view="editorial-policy" aria-labelledby="ep-h"><div class="article">
+  <span class="tag tag--sample">Draft — requires legal and clinical review</span>
+  <h1 id="ep-h" style="font-size:clamp(30px,4vw,42px);margin-top:12px">Editorial policy</h1>
+  <p>Patient-facing health content is written in plain English, reviewed by a qualified clinician, referenced to credible sources and reviewed on a regular schedule. Authors, reviewers and dates are shown on every article. Sponsored content is labelled and kept separate from editorial. Conflicts of interest are disclosed.</p>
+</div></section>
+<section data-view="privacy" aria-labelledby="pv-h"><div class="article">
+  <span class="tag tag--sample">Draft — requires legal review</span>
+  <h1 id="pv-h" style="font-size:clamp(30px,4vw,42px);margin-top:12px">Privacy</h1>
+  <p>We collect the minimum information needed. Enquiry details go only to the practice you contact. We never send health information, symptoms, procedures linked to you, or referral notes to advertising platforms or standard web analytics.</p>
+</div></section>
+<section data-view="contact" aria-labelledby="ct-h"><div class="article">
+  <h1 id="ct-h" style="font-size:clamp(30px,4vw,42px)">Contact &amp; corrections</h1>
+  <p>Contact form, corrections reporting and accessibility feedback will appear here. <strong>Not for medical enquiries or emergencies</strong> — for an emergency call 000.</p>
+</div></section>
+<section data-view="sign-in" aria-labelledby="si-h"><div class="article" style="max-width:480px">
+  <h1 id="si-h" style="font-size:32px">Sign in</h1>
+  <div class="notice notice--warn"><p style="margin:0">Authentication isn't part of this prototype. It requires an identity provider, MFA for professional accounts and security review before launch.</p></div>
+</div></section>
+
+<!-- ================= BUILD NOTES / DESIGN SYSTEM ================= -->
+<section data-view="build-notes" aria-labelledby="bn-h">
+  <div class="page-hero"><div class="container">
+    <span class="eyebrow">For the build team</span><h1 id="bn-h">Build notes &amp; design system</h1>
+    <p class="lead">Logo, tokens, components, analytics events, and what's needed before launch.</p>
+  </div></div>
+  <section class="section" style="padding-top:var(--s4)"><div class="container">
+    <h2>Logo — Connected Pathway</h2>
+    <p>Original mark: an S-shaped path joining two balanced nodes (patient and specialist), with a junction point at the centre. Built on a 40px grid; tested at 24, 32 and 48px.</p>
+    <div class="grid grid--4" style="margin-bottom:var(--s3)">
+      <div class="logo-tile"><span class="logo"><svg width="40" height="40" aria-hidden="true"><use href="#sf-mark"/></svg><span class="logo__word">SurgeonFinder<span>.co</span></span></span></div>
+      <div class="logo-tile" style="background:var(--sf-navy)"><span class="logo" style="color:#fff"><svg width="40" height="40" aria-hidden="true"><use href="#sf-mark-rev"/></svg><span class="logo__word" style="color:#fff">SurgeonFinder<span style="color:#7FE0E0">.co</span></span></span></div>
+      <div class="logo-tile" style="flex-direction:column;gap:10px"><svg width="56" height="56" aria-hidden="true"><use href="#sf-mark"/></svg><span class="logo__word" style="color:var(--sf-navy);font:700 18px var(--sf-head)">SurgeonFinder.co</span></div>
+      <div class="logo-tile" style="gap:18px;color:var(--sf-navy)"><svg width="24" height="24" aria-hidden="true"><use href="#sf-mark"/></svg><svg width="32" height="32" aria-hidden="true"><use href="#sf-mark"/></svg><svg width="48" height="48" aria-hidden="true"><use href="#sf-mark-mono"/></svg></div>
+    </div>
+    <p class="small muted">Horizontal · Reverse on navy · Stacked · Symbol at 24/32/48px and monochrome. Precision Monogram and Network Locator explorations to follow as separate concepts.</p>
+
+    <h2 style="margin-top:var(--s6)">Colour tokens</h2>
+    <div class="grid grid--4" id="swatches"></div>
+    <div class="notice notice--info" style="margin-top:var(--s3)"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0"><strong>Accessibility change:</strong> brand teal <code>#00A8A8</code> on white is about 2.9:1 — below WCAG AA for text. This build adds <code>--sf-teal-ink: #007474</code> (about 5.4:1 on white) for buttons, links and small text; bright teal stays for decorative accents and the logo. Muted text is <code>#5A6C7F</code> (5.5:1) rather than the proposed #617386 (4.9:1) for extra margin on Ice Blue backgrounds.</p></div>
+
+    <h2 style="margin-top:var(--s6)">Components</h2>
+    <div class="box"><div class="btn-row" style="margin-bottom:var(--s2)"><button class="btn btn--primary" type="button">Primary</button><button class="btn btn--navy" type="button">Navy</button><button class="btn btn--ghost" type="button">Secondary</button><button class="btn btn--primary" type="button" disabled>Disabled</button></div>
+      <div class="tags"><span class="tag tag--verified">✓ Registration verified</span><span class="tag tag--unverified">Not yet verified</span><span class="tag tag--sponsored">Sponsored</span><span class="tag">Patient guide</span><span class="tag tag--sample">Sample</span></div></div>
+
+    <h2 style="margin-top:var(--s6)">Privacy-respecting analytics events</h2>
+    <p>Events carry only allow-listed, non-identifying properties. Free text, names, emails, phone numbers, messages and procedure searches tied to a person are never sent. Procedure search terms are reported only as aggregate category IDs, server-side.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Event</th><th>Allowed properties</th><th>Never sent</th></tr></thead>
+      <tbody>
+        <tr><td><code>surgeon_search</code></td><td>specialty_id, location_region, has_query (true/false)</td><td>Query text</td></tr>
+        <tr><td><code>search_filter_apply</code></td><td>filter_type, result_count_bucket</td><td>—</td></tr>
+        <tr><td><code>surgeon_profile_view</code></td><td>profile_id, specialty_id, is_sponsored</td><td>Visitor identity</td></tr>
+        <tr><td><code>practice_contact_click</code></td><td>profile_id, channel (form/phone)</td><td>—</td></tr>
+        <tr><td><code>enquiry_submit_success</code></td><td>profile_id, enquiry_type</td><td>Name, email, phone, message</td></tr>
+        <tr><td><code>referral_handoff_success</code></td><td>practice_id, status</td><td>Patient or referral details</td></tr>
+        <tr><td><code>profile_claim_start</code> / <code>_complete</code></td><td>specialty_id</td><td>Registration number, name</td></tr>
+        <tr><td><code>course_partner_click</code> / <code>supplier_lead_submit</code></td><td>partner_id, category</td><td>Contact details</td></tr>
+      </tbody></table></div>
+    <p class="small muted" style="margin-top:8px">In this prototype, events are logged to the browser console only. Open the console to see them.</p>
+
+    <h2 style="margin-top:var(--s6)">Integrations and missing data</h2>
+    <div class="grid grid--2">
+      <div class="box"><h3 style="font-size:19px">Required integrations</h3><ul>
+        <li>Practitioner data source and registration verification (e.g. public register lookup, with check date stored)</li>
+        <li>Search index (specialty/procedure taxonomy, location geocoding)</li>
+        <li>Enquiry delivery to practices (email + dashboard) with consent logging</li>
+        <li>Identity provider with MFA for surgeon and referrer accounts</li>
+        <li>Identity document verification for profile claims</li>
+        <li>Secure clinical messaging for referrals (separate, reviewed workflow)</li>
+        <li>Headless CMS with author/reviewer/date fields and review schedule</li>
+        <li>Consent-aware, first-party analytics; no ad pixels on enquiry or referral pages</li>
+        <li>Payments for optional tools and sponsored listings</li>
+        <li>Optional accessible map (with a list alternative)</li>
+      </ul></div>
+      <div class="box"><h3 style="font-size:19px">Missing data &amp; assumptions</h3><ul>
+        <li>Real surgeon data — all profiles here are fictional</li>
+        <li>38 patient guides now cite their sources (OrthoInfo/AAOS, ACSQHC, NHS, WorkCover, peer-reviewed studies), but each still needs a named clinical reviewer and its own crawlable URL (e.g. <code>/resources/patient-guides/acl-recovery-time/</code>) with valid article schema before publishing</li>
+        <li>Licensed photography — illustrations are placeholders</li>
+        <li>Final specialty and procedure taxonomy</li>
+        <li>Pricing for optional tools and sponsored placements</li>
+        <li>Final policy wording (listing, editorial, privacy, terms)</li>
+        <li>Assumed Australia-first launch (000 emergency number, AU spelling, GP referral norms)</li>
+        <li>Fonts load from Google Fonts; self-host for production performance and privacy</li>
+      </ul></div>
+    </div>
+
+    <h2 style="margin-top:var(--s6)">SEO: meningioma keyword clusters</h2>
+    <p>1,000 Search Console queries grouped by intent. Each blog cluster has one post targeting its main keyword; spelling variants (e.g. "menigioma", "meningoma") are covered by the main post rather than separate pages.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Cluster</th><th>Post</th><th>Queries</th><th>Clicks</th><th>Impressions</th><th>Main keywords</th></tr></thead>
+      <tbody>
+        <tr><td>What is a meningioma?</td><td><a href="#guide-what-is-a-meningioma">What is a meningioma?</a></td><td>312</td><td>58</td><td>13,409</td><td>meningioma; meningioma brain; what is a meningioma</td></tr>
+        <tr><td>Recovery &amp; life after</td><td><a href="#guide-meningioma-surgery-recovery">Recovery and life after surgery</a></td><td>66</td><td>16</td><td>2,488</td><td>life after benign meningioma surgery; meningioma recovery</td></tr>
+        <tr><td>Grades: benign or malignant?</td><td><a href="#guide-meningioma-grades-benign-or-malignant">Meningioma grades</a></td><td>133</td><td>6</td><td>1,985</td><td>benign meningioma; meningioma benign or malignant; is meningioma cancer</td></tr>
+        <tr><td>Dangerous / life expectancy</td><td><a href="#guide-is-meningioma-dangerous">Is a meningioma dangerous?</a></td><td>44</td><td>21</td><td>1,736</td><td>can you die from a benign meningioma; benign meningioma life expectancy</td></tr>
+        <tr><td>Symptoms</td><td><a href="#guide-meningioma-symptoms">Meningioma symptoms</a></td><td>166</td><td>10</td><td>1,587</td><td>meningioma symptoms; can a meningioma cause a stroke</td></tr>
+        <tr><td>Surgery</td><td><a href="#guide-meningioma-surgery">Meningioma surgery</a></td><td>90</td><td>12</td><td>1,560</td><td>meningioma surgery; how long does meningioma surgery take</td></tr>
+        <tr><td>When to remove</td><td><a href="#guide-when-should-a-meningioma-be-removed">When should it be removed?</a></td><td>65</td><td>12</td><td>1,155</td><td>at what size should a meningioma be removed; treatment without surgery</td></tr>
+        <tr><td>Treatment options</td><td><a href="#guide-meningioma-treatment-options">Treatment options</a></td><td>37</td><td>9</td><td>1,152</td><td>meningioma treatment; benign meningioma treatment</td></tr>
+        <tr><td>Local &amp; navigational</td><td>Neurosurgery landing pages (to build)</td><td>46</td><td>4</td><td>1,313</td><td>meningioma specialist; brain surgeon brisbane; meningioma central coast</td></tr>
+        <tr><td>Excluded</td><td>Not targeted</td><td>41</td><td>0</td><td>48</td><td>Off-topic, foreign-language and named-doctor queries</td></tr>
+      </tbody></table></div>
+    <p class="small muted" style="margin-top:8px">Queries naming a specific practitioner aren't targeted. Local terms suit Find a Surgeon location pages (e.g. neurosurgery in Brisbane) once real, verified listings exist.</p>
+
+    <h2 style="margin-top:var(--s6)">Pre-launch compliance checkpoints</h2>
+    <p class="small muted">Design and governance checkpoints — not legal advice.</p>
+    <ol>
+      <li>AHPRA / National Law advertising review of all surgeon-facing and profile content (no testimonials, no unsubstantiated claims)</li>
+      <li>Australian Consumer Law review of sponsored-placement labelling and ranking disclosure</li>
+      <li>Privacy Act / APPs assessment: privacy impact assessment, consent flows, retention, breach response</li>
+      <li>Referral and inducement rules reviewed before any monetisation linked to referrals</li>
+      <li>Security review and penetration test before authentication, referrals or payments go live</li>
+      <li>Clinical governance sign-off for patient guides and the referral workflow</li>
+      <li>WCAG 2.2 AA audit: contrast, keyboard, screen reader, focus, touch targets</li>
+      <li>Analytics audit confirming no health information reaches third parties</li>
+      <li>Jurisdiction-specific review before any international expansion</li>
+    </ol>
+  </div></section>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#home" style="color:#fff;margin-bottom:var(--s2)"><svg width="36" height="36" aria-hidden="true"><use href="#sf-mark-rev"/></svg><span class="logo__word" style="color:#fff">SurgeonFinder<span style="color:#7FE0E0">.co</span></span></a>
+        <p>The right expertise. The right connection.</p>
+        <div class="emergency"><strong>Not an emergency service.</strong> SurgeonFinder does not provide medical advice. In an emergency, call 000.</div>
+      </div>
+      <div><h2>Find Care</h2><ul><li><a href="#find-a-surgeon">Find a Surgeon</a></li><li><a href="#for-patients">For Patients</a></li><li><a href="#resources">Patient guides</a></li><li><a href="#stats">Surgical stats hubs</a></li></ul></div>
+      <div><h2>Professionals</h2><ul><li><a href="#for-surgeons">For Surgeons</a></li><li><a href="#referrals">Referrals</a></li><li><a href="#education">Learn &amp; Train</a></li><li><a href="#products">Products</a></li><li><a href="#lifestyle">Lifestyle</a></li></ul></div>
+      <div><h2>Trust</h2><ul><li><a href="#listing-policy">Listing policy</a></li><li><a href="#editorial-policy">Editorial policy</a></li><li><a href="#contact">Corrections</a></li><li><a href="#build-notes">Accessibility</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="#contact">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#privacy">Terms</a></li></ul></div>
+    </div>
+    <div class="footer__legal"><p style="margin:0">Listing on SurgeonFinder.co is not an endorsement. Sponsored placements are labelled and do not indicate clinical quality.</p><p style="margin:0">© 2026 SurgeonFinder.co · Prototype</p></div>
+  </div>
+</footer>
+
+<div class="mcta"><a class="btn btn--primary" href="#find-a-surgeon">Find a Surgeon</a></div>
+
+<script src="guides.js"></script>
+<script src="stats.js"></script>
+<script>
+(function(){
+/* ---------- Sample data (fictional) ---------- */
+const SPECIALTIES=["Orthopaedic surgery","General surgery","Plastic & reconstructive surgery","Cardiothoracic surgery","Neurosurgery","Urology","Vascular surgery","Ear, nose & throat (ENT)","Paediatric surgery","Ophthalmology"];
+const LOCATIONS=["Brisbane, QLD","Gold Coast, QLD","Sydney, NSW","Melbourne, VIC","Perth, WA","Adelaide, SA"];
+const SURGEONS=[
+ {id:"s1",name:"Dr Alex Sample",title:"Orthopaedic Surgeon",spec:"Orthopaedic surgery",loc:"Brisbane, QLD",modes:["In person","Telehealth"],langs:["English","Mandarin"],verified:true,checked:"10 Nov 2026",scope:["Hip and knee joint replacement","Sports knee injuries","Arthroscopic surgery"],hospitals:["Sample Private Hospital (fictional)"],sponsored:false},
+ {id:"s2",name:"Dr Jordan Example",title:"General Surgeon",spec:"General surgery",loc:"Brisbane, QLD",modes:["In person"],langs:["English"],verified:true,checked:"8 Nov 2026",scope:["Hernia repair","Gallbladder surgery","Endoscopy"],hospitals:["Example Day Hospital (fictional)"],sponsored:true},
+ {id:"s3",name:"Dr Priya Placeholder",title:"Plastic & Reconstructive Surgeon",spec:"Plastic & reconstructive surgery",loc:"Gold Coast, QLD",modes:["In person","Telehealth"],langs:["English","Hindi"],verified:true,checked:"5 Nov 2026",scope:["Skin cancer surgery","Hand surgery","Breast reconstruction"],hospitals:["Coastal Sample Hospital (fictional)"],sponsored:false},
+ {id:"s4",name:"Dr Sam Demo",title:"Urologist",spec:"Urology",loc:"Sydney, NSW",modes:["In person"],langs:["English","Greek"],verified:false,checked:"",scope:["Kidney stones","Prostate conditions"],hospitals:["Harbour Demo Hospital (fictional)"],sponsored:false},
+ {id:"s5",name:"Dr Morgan Testcase",title:"Neurosurgeon",spec:"Neurosurgery",loc:"Melbourne, VIC",modes:["In person","Telehealth"],langs:["English","Vietnamese"],verified:true,checked:"2 Nov 2026",scope:["Spinal surgery","Peripheral nerve surgery"],hospitals:["Southern Sample Hospital (fictional)"],sponsored:false},
+ {id:"s6",name:"Dr Riley Mockup",title:"Vascular Surgeon",spec:"Vascular surgery",loc:"Perth, WA",modes:["Telehealth"],langs:["English"],verified:true,checked:"30 Oct 2026",scope:["Varicose veins","Carotid artery disease"],hospitals:["Western Mock Hospital (fictional)"],sponsored:false},
+ {id:"s7",name:"Dr Casey Prototype",title:"ENT Surgeon",spec:"Ear, nose & throat (ENT)",loc:"Brisbane, QLD",modes:["In person"],langs:["English","Arabic"],verified:true,checked:"11 Nov 2026",scope:["Tonsillectomy","Sinus surgery","Ear tubes"],hospitals:["Sample Private Hospital (fictional)"],sponsored:false},
+ {id:"s8",name:"Dr Taylor Specimen",title:"Ophthalmologist",spec:"Ophthalmology",loc:"Adelaide, SA",modes:["In person"],langs:["English","Italian"],verified:true,checked:"1 Nov 2026",scope:["Cataract surgery","Glaucoma"],hospitals:["Example Eye Centre (fictional)"],sponsored:false}
+];
+const LANGS=[...new Set(SURGEONS.flatMap(s=>s.langs))].sort();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=n=>n.replace(/^Dr\s+/,"").split(" ").map(w=>w[0]).join("").slice(0,2);
+
+/* ---------- Privacy-respecting analytics stub ---------- */
+const ALLOWED={surgeon_search:["specialty_id","location_region","has_query"],search_filter_apply:["filter_type","result_count_bucket"],surgeon_profile_view:["profile_id","specialty_id","is_sponsored"],practice_contact_click:["profile_id","channel"],enquiry_submit_success:["profile_id","enquiry_type"],profile_claim_start:["specialty_id"],profile_claim_complete:["specialty_id"],course_partner_click:["partner_id","category"],supplier_lead_submit:["partner_id","category"],referral_handoff_success:["practice_id","status"]};
+function track(ev,props={}){const keys=ALLOWED[ev];if(!keys)return;const clean={};keys.forEach(k=>{if(k in props)clean[k]=props[k]});console.info("[sf-analytics prototype]",ev,clean);}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const bucket=n=>n===0?"0":n<5?"1-4":n<20?"5-19":"20+";
+
+/* ---------- Populate selects & chips ---------- */
+document.querySelectorAll("[data-specialty-select]").forEach(sel=>SPECIALTIES.forEach(s=>sel.add(new Option(s,s))));
+document.querySelectorAll("[data-location-select]").forEach(sel=>LOCATIONS.forEach(s=>sel.add(new Option(s,s))));
+document.getElementById("specChips").innerHTML=SPECIALTIES.map(s=>`<li><a class="chip" href="#find-a-surgeon" data-spec="${esc(s)}">${esc(s)}</a></li>`).join("");
+document.getElementById("locChips").innerHTML=LOCATIONS.map(s=>`<li><a class="chip" href="#find-a-surgeon" data-loc="${esc(s)}">${esc(s)}</a></li>`).join("");
+document.getElementById("langFilters").innerHTML=LANGS.map(l=>`<label class="check"><input type="checkbox" name="lang" value="${esc(l)}"> ${esc(l)}</label>`).join("");
+
+/* ---------- Search state ---------- */
+const state={specialty:"",location:"",q:"",modes:[],langs:[],verified:false,sort:"relevance"};
+function syncInputs(){document.querySelectorAll("[data-search-form]").forEach(f=>{if(f.specialty)f.specialty.value=state.specialty;if(f.location)f.location.value=state.location;if(f.q)f.q.value=state.q;});}
+document.querySelectorAll("[data-search-form]").forEach(f=>f.addEventListener("submit",e=>{
+  e.preventDefault();
+  state.specialty=f.specialty?f.specialty.value:"";state.location=f.location?f.location.value:"";state.q=f.q?f.q.value.trim():"";
+  track("surgeon_search",{specialty_id:state.specialty?slug(state.specialty):"any",location_region:state.location?slug(state.location):"any",has_query:!!state.q});
+  document.getElementById("siteSearch").classList.remove("open");document.getElementById("searchToggle").setAttribute("aria-expanded","false");
+  if(location.hash!=="#find-a-surgeon")location.hash="find-a-surgeon";else render();
+}));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-spec],[data-loc]");if(!a)return;state.specialty=a.dataset.spec||"";state.location=a.dataset.loc||"";state.q="";});
+
+/* Match criteria: factual attributes only. Never ratings, reviews, outcomes or paid status. */
+function criteria(){
+  const c=[];
+  if(state.specialty)c.push({label:state.specialty,test:s=>s.spec===state.specialty});
+  if(state.location)c.push({label:state.location,test:s=>s.loc===state.location});
+  if(state.q)c.push({label:`“${state.q}”`,test:s=>{const hay=(s.spec+" "+s.title+" "+s.scope.join(" ")).toLowerCase();return state.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));}});
+  state.modes.forEach(m=>c.push({label:m,test:s=>s.modes.includes(m)}));
+  if(state.langs.length)c.push({label:"Speaks "+state.langs.join(" or "),test:s=>state.langs.some(l=>s.langs.includes(l))});
+  if(state.verified)c.push({label:"Registration verified",test:s=>s.verified});
+  return c;
+}
+function evaluate(s,crit){const met=[],missed=[];crit.forEach(c=>(c.test(s)?met:missed).push(c.label));return {met,missed,total:crit.length};}
+function matches(s){return evaluate(s,criteria()).missed.length===0;}
+function matchBlock(m){
+  if(!m||!m.total)return "";
+  const li=(ok,l)=>`<li class="${ok?"m-yes":"m-no"}"><span aria-hidden="true">${ok?"✓":"✕"}</span><span class="sr-only">${ok?"Matches:":"Does not match:"}</span> ${esc(l)}</li>`;
+  const full=!m.missed.length;
+  return `<div class="match ${full?"match--full":"match--partial"}"><strong>${full?"Matches your search":`Matches ${m.met.length} of ${m.total} criteria`}</strong><ul>${m.met.map(l=>li(true,l)).join("")}${m.missed.map(l=>li(false,l)).join("")}</ul></div>`;
+}
+function card(s,m,sponsoredSlot){
+  const status=s.verified?`<span class="tag tag--verified">✓ Registration verified ${esc(s.checked)}</span>`:`<span class="tag tag--unverified">Registration not yet verified</span>`;
+  return `<article class="result${sponsoredSlot?" result--sponsored":""}">
+    <div class="avatar" aria-hidden="true">${esc(initials(s.name))}</div>
+    <div>
+      <div class="tags" style="margin-bottom:6px">${sponsoredSlot?'<span class="tag tag--sponsored">Sponsored</span>':""}${status}<span class="tag tag--sample">Sample</span></div>
+      ${sponsoredSlot?'<p class="small muted" style="margin:0 0 6px">Paid placement shown because it fits your search. Sponsored listings are never highlighted as matches.</p>':matchBlock(m)}
+      <h3><a href="#profile-${s.id}">${esc(s.name)}</a></h3>
+      <div style="font-weight:600;color:var(--sf-ink)">${esc(s.title)}</div>
+      <div class="result__meta"><span>📍 ${esc(s.loc)}</span><span>${esc(s.modes.join(" · "))}</span><span>Languages: ${esc(s.langs.join(", "))}</span></div>
+      <p class="small" style="margin:0">Areas of practice: ${esc(s.scope.join(", "))}</p>
+    </div>
+    <div class="result__actions"><a class="btn btn--primary btn--sm" href="#profile-${s.id}" data-contact="${s.id}">Contact practice</a><a class="btn btn--ghost btn--sm" href="#profile-${s.id}">View profile</a></div>
+  </article>`;
+}
+function render(){
+  syncInputs();
+  const out=document.getElementById("results"),countEl=document.getElementById("resultCount");
+  const crit=criteria();
+  const byName=(a,b)=>a.s.name.localeCompare(b.s.name);
+  const scored=SURGEONS.map(s=>({s,m:evaluate(s,crit)}));
+  // No criteria: show everyone, no highlights.
+  if(!crit.length){
+    const all=scored.slice();if(state.sort==="name")all.sort(byName);
+    countEl.textContent=`${all.length} sample profiles — add a specialty, location or filter to see matches`;
+    out.innerHTML=all.map(x=>card(x.s,null,false)).join("");return;
+  }
+  const full=scored.filter(x=>!x.m.missed.length);
+  const partial=scored.filter(x=>x.m.met.length&&x.m.missed.length).sort((a,b)=>b.m.met.length-a.m.met.length||byName(a,b));
+  const sponsored=full.filter(x=>x.s.sponsored).slice(0,1);
+  const organic=full.filter(x=>!sponsored.includes(x));
+  if(state.sort==="name")organic.sort(byName);
+  countEl.textContent=full.length||partial.length?`${full.length} full ${full.length===1?"match":"matches"} · ${partial.length} partial`:"No profiles match your search";
+  if(!full.length&&!partial.length){out.innerHTML=`<div class="empty"><h3>No matching surgeons</h3><p>Try a different location, remove some filters, or search a broader specialty.</p><button class="btn btn--navy" type="button" id="emptyReset">Clear search and filters</button></div>`;document.getElementById("emptyReset").onclick=resetAll;return;}
+  let html="";
+  if(sponsored.length)html+=card(sponsored[0].s,null,true)+`<p class="small muted" style="margin:-4px 0 var(--s2)">Above: paid placement. Results below are ordered by match only.</p>`;
+  if(organic.length)html+=`<h2 class="results-group">Matches your search <span class="muted small">(${organic.length})</span></h2>`+organic.map(x=>card(x.s,x.m,false)).join("");
+  else if(!sponsored.length)html+=`<div class="notice notice--info" style="margin-bottom:var(--s3)"><p style="margin:0">No profile meets every criterion. The closest partial matches are below — each card shows what's missing.</p></div>`;
+  if(partial.length)html+=`<h2 class="results-group">Partial matches <span class="muted small">(${partial.length})</span></h2><p class="small muted" style="margin-top:-6px">Ordered by number of criteria met, then name. Missing criteria are shown on each card.</p>`+partial.map(x=>card(x.s,x.m,false)).join("");
+  out.innerHTML=html;
+}
+function resetAll(){Object.assign(state,{specialty:"",location:"",q:"",modes:[],langs:[],verified:false});document.querySelectorAll(".filters input[type=checkbox]").forEach(c=>c.checked=false);render();}
+document.getElementById("resetFilters").onclick=resetAll;
+document.querySelector(".filters").addEventListener("change",e=>{
+  const t=e.target;if(t.type!=="checkbox")return;
+  state.modes=[...document.querySelectorAll(".filters input[name=mode]:checked")].map(i=>i.value);
+  state.langs=[...document.querySelectorAll(".filters input[name=lang]:checked")].map(i=>i.value);
+  state.verified=document.querySelector(".filters input[name=verified]").checked;
+  render();track("search_filter_apply",{filter_type:t.name,result_count_bucket:bucket(SURGEONS.filter(matches).length)});
+});
+document.getElementById("sortBy").onchange=e=>{state.sort=e.target.value;render();};
+document.getElementById("results").addEventListener("click",e=>{const a=e.target.closest("[data-contact]");if(a)track("practice_contact_click",{profile_id:a.dataset.contact,channel:"form"});});
+
+/* ---------- Profile ---------- */
+let currentProfile=null;
+function renderProfile(id){
+  const s=SURGEONS.find(x=>x.id===id)||SURGEONS[0];currentProfile=s;
+  const $=i=>document.getElementById(i);
+  $("pf-name").textContent=s.name;$("pf-crumb").textContent=s.name;$("pf-title").textContent=`${s.title} · ${s.loc}`;$("pf-avatar").textContent=initials(s.name);
+  $("pf-status").innerHTML=(s.sponsored?'<span class="tag tag--sponsored">Sponsored listing</span> ':"")+(s.verified?`<span class="tag tag--verified">✓ Registration verified</span>`:`<span class="tag tag--unverified">Not yet verified</span>`);
+  $("pf-reg").innerHTML=s.verified?`<dt>Registration type</dt><dd>Specialist registration — ${esc(s.spec)} <span class="muted">(sample)</span></dd><dt>Registration no.</dt><dd>MED000000000 <span class="muted">(placeholder)</span></dd><dt>Checked against</dt><dd>Public national practitioner register</dd><dt>Date checked</dt><dd>${esc(s.checked)}</dd>`:`<dt>Status</dt><dd>Registration has not yet been verified by SurgeonFinder. You can check the public national register directly.</dd>`;
+  $("pf-scope").innerHTML=s.scope.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("pf-bio").textContent=`This is a fictional sample biography. In the live site, ${s.name.replace(/^Dr\s+/,"Dr ")}'s practice would provide a short, factual professional summary — training pathway, areas of interest and practice approach — reviewed against our listing policy.`;
+  $("pf-more").innerHTML=`<dt>Languages</dt><dd>${esc(s.langs.join(", "))}</dd><dt>Consultations</dt><dd>${esc(s.modes.join(", "))}</dd><dt>Hospital affiliations</dt><dd>${esc(s.hospitals.join(", "))}</dd><dt>Qualifications</dt><dd class="muted">Shown only once substantiated</dd><dt>Referral</dt><dd>GP referral required for Medicare rebates</dd>`;
+  $("pf-locs").innerHTML=`<div class="card"><h4>Main rooms</h4><p class="small" style="margin:0">Suite 0, 123 Sample Street<br>${esc(s.loc)}</p></div>`+(s.modes.includes("Telehealth")?`<div class="card"><h4>Telehealth</h4><p class="small" style="margin:0">Video consultations available for suitable appointments.</p></div>`:"");
+  $("pf-phone").textContent="Prefer to call? Practice phone: (00) 0000 0000 (placeholder)";
+  document.getElementById("enquiryForm").hidden=false;document.getElementById("enquiryDone").hidden=true;document.getElementById("enquiryForm").reset();
+  document.title=`${s.name} — Sample profile | SurgeonFinder.co`;
+  track("surgeon_profile_view",{profile_id:s.id,specialty_id:slug(s.spec),is_sponsored:s.sponsored});
+}
+
+/* ---------- Forms (prototype validation) ---------- */
+function validate(form){
+  let firstBad=null;
+  form.querySelectorAll("[data-req]").forEach(f=>{
+    const inp=f.querySelector("input,select,textarea");let ok=true;
+    if(inp.type==="checkbox")ok=inp.checked;else if(inp.type==="email")ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());else ok=inp.value.trim()!=="";
+    f.setAttribute("aria-invalid",ok?"false":"true");inp.setAttribute("aria-invalid",ok?"false":"true");
+    if(!ok&&!firstBad)firstBad=inp;
+  });
+  if(firstBad){firstBad.focus();return false}return true;
+}
+function wire(formId,doneId,onOk){
+  const f=document.getElementById(formId);
+  f.addEventListener("submit",e=>{e.preventDefault();if(!validate(f))return;onOk&&onOk(f);f.hidden=true;const d=document.getElementById(doneId);d.hidden=false;d.focus();});
+}
+wire("enquiryForm","enquiryDone",f=>track("enquiry_submit_success",{profile_id:currentProfile&&currentProfile.id,enquiry_type:slug(f.querySelector("#eType").value)}));
+wire("refForm","refDone");
+let claimStarted=false;
+document.getElementById("claimForm").addEventListener("focusin",()=>{if(!claimStarted){claimStarted=true;track("profile_claim_start",{specialty_id:"unknown"});}});
+wire("claimForm","claimDone",f=>track("profile_claim_complete",{specialty_id:slug(f.querySelector("#cSpec").value)}));
+
+/* ---------- Commercial & content cards ---------- */
+const partnerCard=(c)=>`<article class="card"><div class="tags">${c.tags.map(t=>`<span class="tag${/Sponsored|Partner|Affiliate/.test(t)?" tag--sponsored":""}">${esc(t)}</span>`).join("")}<span class="tag tag--sample">Sample</span></div><h3 style="font-size:20px">${esc(c.title)}</h3><p class="small">${esc(c.text)}</p><p class="small muted" style="margin:0">${esc(c.meta)}</p><a class="textlink" href="#${c.href||"build-notes"}" data-partner="${esc(c.id)}" data-cat="${esc(c.cat)}">${esc(c.cta)}</a></article>`;
+document.getElementById("eduCards").innerHTML=[
+ {id:"e1",cat:"course",title:"Advanced Arthroplasty Skills Workshop",text:"Two-day practical workshop for orthopaedic surgeons and trainees.",meta:"Sample Provider Institute · Brisbane · CPD hours per provider",tags:["Course","Partner listing"],cta:"View on provider site"},
+ {id:"e2",cat:"conference",title:"Surgical Leadership Summit 2027",text:"Leadership, workforce and wellbeing in surgical practice.",meta:"Example Events Co · Sydney · Mar 2027 (sample)",tags:["Conference","Sponsored"],cta:"Event details"},
+ {id:"e3",cat:"cpd",title:"Online module: Shared decision-making",text:"Self-paced module on communicating risks and options with patients.",meta:"Demo Learning · Online · Self-paced",tags:["CPD","Affiliate link"],cta:"View module"}
+].map(partnerCard).join("");
+document.getElementById("prodCards").innerHTML=[
+ {id:"p1",cat:"equipment",title:"Sample Surgical Lighting System",text:"LED theatre lighting with adjustable colour temperature.",meta:"Supplied by: Example MedTech (fictional)",tags:["Supplier listing"],cta:"Request supplier info"},
+ {id:"p2",cat:"equipment",title:"Demo Arthroscopy Tower",text:"Integrated imaging and fluid management platform.",meta:"Supplied by: Placeholder Devices (fictional)",tags:["Sponsored"],cta:"Request supplier info"},
+ {id:"p3",cat:"equipment",title:"Prototype Instrument Tracking",text:"Sterilisation and instrument tracking for day hospitals.",meta:"Supplied by: Mock Systems (fictional)",tags:["Supplier listing"],cta:"Request supplier info"}
+].map(partnerCard).join("");
+document.getElementById("solCards").innerHTML=[
+ {id:"p4",cat:"practice",title:"Practice management software",text:"Scheduling, billing and secure messaging for specialist rooms.",meta:"Supplied by: Sample Practice Tech (fictional)",tags:["Supplier listing"],cta:"Request a demo"},
+ {id:"p5",cat:"practice",title:"Medical transcription service",text:"Dictation and letter turnaround for surgical practices.",meta:"Supplied by: Example Scribe (fictional)",tags:["Partner listing"],cta:"Request info"},
+ {id:"p6",cat:"practice",title:"Compliance advisory for practices",text:"Advertising and privacy compliance reviews for medical practices.",meta:"Supplied by: Demo Advisory (fictional)",tags:["Sponsored"],cta:"Request info"}
+].map(partnerCard).join("");
+document.getElementById("lifeCards").innerHTML=[
+ {id:"l1",cat:"travel",title:"Conference travel packages",text:"Flights and accommodation bundled for major surgical meetings.",meta:"Partner: Sample Travel Co (fictional)",tags:["Travel","Affiliate link"],cta:"View packages"},
+ {id:"l2",cat:"retreat",title:"Clinician wellbeing retreat",text:"Three-day retreat focused on rest, reflection and burnout prevention.",meta:"Partner: Example Retreats (fictional) · Noosa, QLD",tags:["Retreat","Sponsored"],cta:"Retreat details"},
+ {id:"l3",cat:"holiday",title:"Post-conference holiday ideas",text:"Short-break ideas near upcoming conference cities.",meta:"Editorial guide · No partner payment (sample)",tags:["Holidays"],cta:"Read guide"}
+].map(partnerCard).join("");
+document.addEventListener("click",e=>{const a=e.target.closest("[data-partner]");if(a){const c=a.dataset.cat;track(["equipment","practice"].includes(c)?"supplier_lead_submit":"course_partner_click",{partner_id:a.dataset.partner,category:c});}});
+const guide=(g)=>`<article class="card"><div class="tags"><span class="tag">${esc(g.tag)}</span><span class="tag tag--sample">Sample</span></div><h3 style="font-size:20px"><a href="#${g.href}">${esc(g.title)}</a></h3><p class="small">${esc(g.text)}</p><p class="small muted" style="margin:0">${esc(g.meta)}</p></article>`;
+/* ---------- Patient guide library ---------- */
+const GUIDES=(window.SF_GUIDES||[]).map(g=>{const words=(g.sum+" "+g.s.map(x=>x[1]).join(" ")).replace(/<[^>]+>/g," ").split(/\s+/).length;return Object.assign(g,{mins:Math.max(2,Math.round(words/200))});});
+const CATS=["All","Getting started"].concat(window.SF_GUIDE_CATS||[]);
+const GENERAL=[{slug:null,href:"article-sample",cat:"Getting started",title:"How to choose a surgeon: questions to ask",sum:"What to look for and what to ask at your consultation.",mins:6}];
+let guideCat="All";
+const gCard=g=>`<article class="card"><div class="tags"><span class="tag">${esc(g.cat)}</span>${g.slug?((g.refs||[]).length?'<span class="tag">Sources cited</span>':'<span class="tag tag--sample">Draft</span>'):'<span class="tag tag--sample">Sample</span>'}</div><h3 style="font-size:19px"><a href="#${g.slug?"guide-"+g.slug:g.href}">${esc(g.title)}</a></h3><p class="small">${esc(g.sum)}</p><p class="small muted" style="margin:0">${g.mins} min read</p></article>`;
+function renderGuideList(){
+  const q=(document.getElementById("guideQ").value||"").trim().toLowerCase();
+  const all=GENERAL.concat(GUIDES).filter(g=>(guideCat==="All"||g.cat===guideCat)&&(!q||(g.title+" "+g.sum+" "+g.cat).toLowerCase().includes(q)));
+  document.getElementById("guideCount").textContent=`${all.length} ${all.length===1?"guide":"guides"}`;
+  document.getElementById("patGuides").innerHTML=all.length?all.map(gCard).join(""):`<div class="empty" style="grid-column:1/-1"><h3>No guides found</h3><p>Try another word or topic.</p></div>`;
+  document.querySelectorAll("#guideCats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===guideCat));
+}
+document.getElementById("guideCats").innerHTML=CATS.map(c=>`<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
+document.getElementById("guideCats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;guideCat=b.dataset.cat;renderGuideList();});
+document.getElementById("guideQ").addEventListener("input",renderGuideList);
+renderGuideList();
+function renderGuide(slug){
+  const g=GUIDES.find(x=>x.slug===slug);if(!g){location.hash="resources";return;}
+  const $=i=>document.getElementById(i);
+  $("gd-crumb").textContent=g.cat;$("gd-title").textContent=g.title;$("gd-sum").textContent=g.sum;$("gd-mins").textContent=g.mins+" min read";
+  const hasRefs=(g.refs||[]).length>0;
+  $("gd-tags").innerHTML=`<span class="tag">Patient guide · ${esc(g.cat)}</span>`+(hasRefs?`<span class="tag">${g.refs.length} cited sources</span>`:`<span class="tag tag--sample">Draft — sources being added</span>`);
+  $("gd-review").innerHTML=hasRefs?"Sources checked 16 Nov 2026 · Clinical review pending":"Clinical review pending";
+  $("gd-urgent").innerHTML=g.urgent?`<div class="notice notice--warn" style="margin-bottom:var(--s3)" role="note"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#i-info"/></svg><p style="margin:0"><strong>Get help quickly:</strong> ${esc(g.urgent)}</p></div>`:"";
+  const RF=window.SF_GUIDE_REFS||{},refs=g.refs||[];
+  const cite=html=>html.replace(/ ?\[([a-z_]+)\]/g,(m,k)=>{const n=refs.indexOf(k)+1;return n?`<sup><a href="#gd-src-${n}" class="cite" aria-label="Source ${n}">[${n}]</a></sup>`:""});
+  $("gd-body").innerHTML=g.s.map(([h,html])=>`<h2>${esc(h)}</h2>${cite(html)}`).join("");
+  $("gd-src").innerHTML=refs.length?`<ol class="refs">${refs.map((k,i)=>`<li id="gd-src-${i+1}"><a href="${RF[k].u}">${esc(RF[k].t)}</a></li>`).join("")}</ol>`:'<p class="small muted">References will be added during clinical review.</p>';
+  $("gd-q").innerHTML=g.q.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("gd-related").innerHTML=GUIDES.filter(x=>x.cat===g.cat&&x.slug!==g.slug).slice(0,3).map(gCard).join("");
+  document.title=`${g.title} | SurgeonFinder.co`;
+}
+document.getElementById("surGuides").innerHTML=[
+ {tag:"Practice management",title:"Reducing enquiry response times",text:"Workflows that help practices respond quickly and consistently.",meta:"Professional article",href:"resources"},
+ {tag:"Medical technology",title:"Evaluating new surgical technology",text:"A framework for assessing evidence, cost and training needs.",meta:"Professional article",href:"resources"},
+ {tag:"Workforce & wellbeing",title:"Sustainable rostering for surgical teams",text:"Approaches to fatigue management and team wellbeing.",meta:"Professional article",href:"resources"}
+].map(guide).join("");
+
+/* ---------- Stats hubs ---------- */
+const SRC=window.SF_SOURCES||{},HUBS=window.SF_HUBS||[];
+const PROD="https://surgeonfinder.co/stats/";
+const DISCLAIMER=`<aside class="disclaimer" aria-labelledby="disc-h"><h2 id="disc-h">Important information and international disclaimer</h2>
+<ul>
+<li><strong>Information only.</strong> These statistics are general information drawn from published third-party research. They are not medical advice, a diagnosis or a recommendation for any treatment, and they don't predict what will happen to any individual.</li>
+<li><strong>Not an emergency service.</strong> In an emergency, call your local emergency number (000 in Australia, 911 in the US and Canada, 999 or 112 in the UK).</li>
+<li><strong>No regulator endorsement.</strong> No medical board, regulator or professional college has reviewed, approved or endorsed this page. SurgeonFinder.co does not endorse any practitioner, and these figures say nothing about the skill or outcomes of any surgeon or practice.</li>
+<li><strong>Population figures.</strong> Estimates vary by study design, definitions, country and year. Always check the original source before relying on a figure.</li>
+</ul>
+<h3>Check a practitioner's registration</h3>
+<ul>
+<li><strong>United States:</strong> physicians are licensed by state medical boards. Search the Federation of State Medical Boards' free DocInfo tool (<a href="https://www.docinfo.org">docinfo.org</a>) or your state medical board.</li>
+<li><strong>United Kingdom:</strong> doctors must be registered with a licence to practise with the General Medical Council. Search the <a href="https://www.gmc-uk.org/registration-and-licensing/our-registers">GMC registers</a>.</li>
+<li><strong>Canada:</strong> physicians are licensed by the medical regulatory authority (College of Physicians and Surgeons) in their province or territory, such as the <a href="https://www.cpso.on.ca">CPSO</a> in Ontario or <a href="https://www.cpsbc.ca">CPSBC</a> in British Columbia. Search that college's public register.</li>
+<li><strong>Australia:</strong> medical practitioners are registered with the Medical Board of Australia through Ahpra. Search the <a href="https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx">Ahpra public register</a>.</li>
+</ul>
+<h3>Advertising standards we design to</h3>
+<p style="margin:0">This page is editorial content and isn't advertising for any practitioner. Where SurgeonFinder content relates to health services, it is designed with reference to the US Federal Trade Commission's truth-in-advertising rules, the UK GMC's guidance and the ASA's CAP Code, Canadian provincial college advertising standards, and Australia's Health Practitioner Regulation National Law (s133) and Ahpra advertising guidelines, including the ban on testimonials. A disclaimer alone doesn't make content compliant: each jurisdiction's rules are being reviewed by qualified legal advisers before launch.</p>
+</aside>`;
+document.querySelectorAll(".sf-disclaimer-slot").forEach((el,i)=>el.innerHTML=DISCLAIMER.replace(/disc-h/g,"disc-h"+i));
+const srcLink=k=>SRC[k]?`<a href="${SRC[k].u}">${esc(SRC[k].t.split(".")[0])}</a>`:"";
+document.getElementById("hubCards").innerHTML=HUBS.map(h=>`<a class="card hub-card" href="#stats-${h.slug}"><div style="display:flex;align-items:center;gap:12px"><span class="region-ico" aria-hidden="true"><svg><use href="#r-${h.icon}"/></svg></span><h2 style="font-size:20px;margin:0">${esc(h.region)}</h2></div><div class="stat__n" style="margin-top:8px">${esc(h.hero.n)}</div><p class="small" style="margin:0">${esc(h.hero.t)}</p><span class="textlink">View ${esc(h.region.toLowerCase())} stats</span></a>`).join("");
+function renderHub(slug){
+  const h=HUBS.find(x=>x.slug===slug);if(!h){location.hash="stats";return;}
+  const $=i=>document.getElementById(i);
+  const keys=[];const ref=k=>{if(!keys.includes(k))keys.push(k);return keys.indexOf(k)+1;};
+  $("sh-crumb").textContent=h.region;$("sh-eyebrow").textContent=h.region+" · stats hub";$("sh-title").textContent=h.title;$("sh-intro").textContent=h.intro;
+  const hr=ref(h.hero.src);
+  $("sh-hero").innerHTML=`<div class="stat-hero__n">${esc(h.hero.n)}</div><figcaption><p class="stat-hero__t">${esc(h.hero.t)}</p><p class="small" style="margin:0">Source [${hr}]: ${srcLink(h.hero.src)}</p></figcaption>`;
+  $("sh-stats").innerHTML=h.stats.map((s,i)=>{const r=ref(s.src);return `<div class="stat"><div class="stat__n">${esc(s.n)}</div><p class="stat__t">${esc(s.t)}</p><div class="stat__src">Source [${r}]: ${srcLink(s.src)}</div><button type="button" class="stat__copy" data-copytext="${esc(s.n+" "+s.t+" (Source: "+SRC[s.src].t+"; via SurgeonFinder.co "+PROD+h.slug+"/)")}">Copy this stat</button></div>`;}).join("");
+  if(h.chart){const c=h.chart,max=Math.max(...c.rows.map(r=>r[1])),r=ref(c.src);
+    $("sh-chart").innerHTML=`<figure class="box" style="margin:var(--s4) 0 0"><figcaption><h2 style="font-size:20px;margin:0 0 4px">${esc(c.title)}</h2></figcaption><div class="bars" aria-hidden="true">${c.rows.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><span class="bar__track"><span class="bar__fill" style="width:${(v/max*100).toFixed(1)}%;display:block"></span></span><span class="bar__v">${c.unit==="%"?"+":""}${v.toLocaleString()}${esc(c.unit)}</span></div>`).join("")}</div><table class="sr-only"><caption>${esc(c.title)}</caption><tbody>${c.rows.map(([l,v])=>`<tr><th scope="row">${esc(l)}</th><td>${v}${esc(c.unit)}</td></tr>`).join("")}</tbody></table><p class="small muted" style="margin:0">Source [${r}]: ${srcLink(c.src)}${c.note?" · "+esc(c.note):""}</p></figure>`;
+  } else $("sh-chart").innerHTML="";
+  $("sh-context").textContent=h.context;
+  const gl=(h.guides||[]).map(s=>GUIDES.find(g=>g.slug===s)).filter(Boolean);
+  $("sh-guides").innerHTML=gl.length?`<h2 style="font-size:20px;margin-top:var(--s4)">Related patient guides</h2><div class="grid grid--3">${gl.map(gCard).join("")}</div>`:"";
+  $("sh-sources").innerHTML=keys.map(k=>`<li><a href="${SRC[k].u}">${esc(SRC[k].t)}</a></li>`).join("");
+  $("sh-cite").value=`SurgeonFinder.co. (2026, November 16). ${h.title}. ${PROD}${h.slug}/`;
+  $("sh-embed").value=`<p><strong>${h.hero.n}</strong> ${h.hero.t}. Source: <a href="${SRC[h.hero.src].u}">${SRC[h.hero.src].t.split(".")[0]}</a>, via <a href="${PROD}${h.slug}/">SurgeonFinder.co ${h.region} statistics</a></p>`; 
+  $("sh-others").innerHTML=HUBS.filter(x=>x.slug!==h.slug).map(x=>`<a href="#stats-${x.slug}">${esc(x.region)}</a>`).join(" · ");
+  document.title=`${h.title} (2026) | SurgeonFinder.co`;
+}
+async function copyText(text,btn){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent="Copied ✓";}
+  catch(e){btn.textContent="Select the text and copy it";}
+  setTimeout(()=>btn.textContent=old,2200);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy],[data-copytext]");if(!b)return;
+  if(b.dataset.copy){const ta=document.getElementById(b.dataset.copy);ta.select();copyText(ta.value,b);}else copyText(b.dataset.copytext,b);
+});
+
+/* ---------- Tabs ---------- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selectTab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});t.focus();}
+tabs.forEach((t,i)=>{t.onclick=()=>selectTab(t);t.onkeydown=e=>{if(e.key==="ArrowRight")selectTab(tabs[(i+1)%tabs.length]);if(e.key==="ArrowLeft")selectTab(tabs[(i-1+tabs.length)%tabs.length]);};});
+
+/* ---------- Swatches ---------- */
+document.getElementById("swatches").innerHTML=[["Deep Navy","#0B2545","Headings, authority, footer"],["Surgical Teal","#00A8A8","Accent, logo, decorative"],["Teal Ink (added)","#007474","Buttons, links, small text"],["Sky Blue","#2EA8E0","Diagrams, focus ring"],["Ice Blue","#E8F5FA","Section backgrounds"],["Ink","#132238","Strong text"],["Body","#34465B","Body copy"],["Border","#D9E4EB","Dividers, card borders"]].map(([n,h,u])=>`<div class="swatch"><div class="swatch__c" style="background:${h}"></div><div class="swatch__l"><strong>${n}</strong><br><code>${h}</code><br><span class="muted">${u}</span></div></div>`).join("");
+
+/* ---------- Header controls ---------- */
+const menuBtn=document.getElementById("menuToggle"),mnav=document.getElementById("mobileNav");
+menuBtn.onclick=()=>{const open=!mnav.classList.contains("open");mnav.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open);menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");menuBtn.querySelector("use").setAttribute("href",open?"#i-close":"#i-menu");};
+const sBtn=document.getElementById("searchToggle"),sBar=document.getElementById("siteSearch");
+sBtn.onclick=()=>{const open=!sBar.classList.contains("open");sBar.classList.toggle("open",open);sBtn.setAttribute("aria-expanded",open);if(open)document.getElementById("siteQ").focus();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(mnav.classList.contains("open"))menuBtn.click();if(sBar.classList.contains("open"))sBtn.click();}});
+
+/* ---------- Router (hash) ---------- */
+const NAV_MAP={"find-a-surgeon":"find-a-surgeon",profile:"find-a-surgeon",referrals:"referrals","for-surgeons":"for-surgeons",education:"education",products:"products",lifestyle:"lifestyle",resources:"resources","article-sample":"resources",guide:"resources",stats:"resources","stats-hub":"resources"};
+const ANCHORS={claim:"for-surgeons","referral-interest":"referrals"};
+function route(){
+  let h=(location.hash||"#home").slice(1);let anchor=null;
+  if(ANCHORS[h]){anchor=h;h=ANCHORS[h];}
+  let view=h,pid=null;
+  if(h.startsWith("profile-")){view="profile";pid=h.slice(8);}
+  if(h.startsWith("guide-")){view="guide";pid=h.slice(6);}
+  if(h.startsWith("stats-")){view="stats-hub";pid=h.slice(6);}
+  if(!document.querySelector(`[data-view="${view}"]`))view="home";
+  document.querySelectorAll("[data-view]").forEach(v=>v.classList.toggle("active",v.dataset.view===view));
+  document.querySelectorAll(".nav a").forEach(a=>{a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+NAV_MAP[view]);if(a.hasAttribute("aria-current"))a.setAttribute("aria-current","page");});
+  if(view==="find-a-surgeon")render();
+  if(view==="stats-hub")renderHub(pid);
+  else if(view==="guide")renderGuide(pid);
+  else if(view==="profile")renderProfile(pid);else document.title=view==="home"?"SurgeonFinder.co — The Connected Surgical Ecosystem":(document.querySelector(`[data-view="${view}"] h1`)?.textContent||"")+" | SurgeonFinder.co";
+  mnav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.querySelector("use").setAttribute("href","#i-menu");
+  if(anchor){document.getElementById(anchor).scrollIntoView();}else{window.scrollTo(0,0);document.getElementById("main").focus({preventScroll:true});}
+}
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>
+</body>
+</html>
