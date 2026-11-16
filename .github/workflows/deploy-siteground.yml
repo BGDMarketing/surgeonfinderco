@@ -20,8 +20,6 @@ jobs:
         id: target
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
         run: |
           # Strip any protocol prefix / trailing slash from the server secret
@@ -29,18 +27,8 @@ jobs:
           echo "::add-mask::$host"
           echo "host=$host" >> "$GITHUB_OUTPUT"
 
-          # Use repo variable FTP_SERVER_DIR if set; otherwise deploy into
-          # public_html/ when the FTP account root contains it, else the root.
-          if [ -n "$FTP_SERVER_DIR" ]; then
-            dir="$FTP_SERVER_DIR"
-          else
-            listing=$(curl -s --ssl --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$host/" || true)
-            if printf '%s\n' "$listing" | tr -d '\r' | grep -qx 'public_html'; then
-              dir="public_html/"
-            else
-              dir="./"
-            fi
-          fi
+          # SiteGround web root for this site; override with repo variable FTP_SERVER_DIR
+          dir="${FTP_SERVER_DIR:-surgeonfinder.co/public_html/}"
           case "$dir" in */) ;; *) dir="$dir/";; esac
           echo "Deploying into: $dir"
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
