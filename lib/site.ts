@@ -1,6 +1,6 @@
 import type { Surgeon } from "./types";
 
-export const SITE_URL = "https://surgeonfinder.co";
+export const SITE_URL = "https://www.surgeonfinder.co";
 export const SITE_NAME = "SurgeonFinder.co";
 
 /* ---------- Sample data (fictional) ---------- */
