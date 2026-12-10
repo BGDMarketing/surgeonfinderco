@@ -1,6 +1,7 @@
+import type { Guide, Source } from "./types";
 /* SurgeonFinder.co patient guide library — original drafts, awaiting clinical review.
    Each guide: slug, cat, title, sum (summary), urgent (optional red-flag notice), s (sections: [heading, html]), q (questions to ask). */
-window.SF_GUIDES = [
+export const SF_GUIDES: Guide[] = [
 /* ===================== KNEE ===================== */
 {slug:"signs-you-need-knee-surgery",cat:"Knee",title:"Signs you might need knee surgery",
 sum:"Most knee problems get better without an operation. These are the signs that it may be time to talk to a surgeon.",
@@ -301,10 +302,10 @@ s:[
 refs:["ahpra_reg", "oi_rc_faq"],
 q:["How often do you perform this procedure?","What does recovery involve?","What happens if I don't have surgery?"]}
 ];
-window.SF_GUIDE_CATS = ["Knee","Sports injuries","Shoulder","Recovery & aftercare","Costs & cover","About surgeons"];
+export const SF_GUIDE_CATS: string[] = ["Knee","Sports injuries","Shoulder","Recovery & aftercare","Costs & cover","About surgeons"];
 
 /* ===================== BRAIN TUMOURS: MENINGIOMA SERIES (from Search Console clusters) ===================== */
-window.SF_GUIDE_REFS = {
+export const SF_GUIDE_REFS: Record<string, Source> = {
   cbtrus:{t:"CBTRUS Statistical Report: Primary Brain and Other CNS Tumors Diagnosed in the United States in 2016–2020. Neuro-Oncology, 2023",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10550277"},
   icm:{t:"Meningioma: International Consortium on Meningiomas consensus review on scientific advances and treatment paradigms (PMC11449035)",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11449035"},
   huntoon:{t:"Huntoon K et al. Meningioma: a review of clinicopathological and molecular aspects. Front Oncol. 2020;10:579599",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7645220"},
@@ -365,15 +366,15 @@ window.SF_GUIDE_REFS = {
   arthrofib:{t:"Treatment of arthrofibrosis and stiffness after total knee arthroplasty: an updated review. Int Orthop. 2022;46(6):1253\u20131279",u:"https://pubmed.ncbi.nlm.nih.gov/35301559/"},
   aoanjrr:{t:"Australian Orthopaedic Association National Joint Replacement Registry",u:"https://aoanjrr.sahmri.com/"}
 };
-window.SF_GUIDES.push(
+SF_GUIDES.push(
 {slug:"what-is-a-meningioma",cat:"Brain tumours",kw:"what is a meningioma",title:"What is a meningioma? A plain-English guide",
 sum:"A meningioma is a tumour that grows from the membranes covering the brain and spinal cord. Most are slow-growing and not cancerous.",
 s:[
 ["What is a meningioma?",`<p>A meningioma is a tumour that starts in the <strong>meninges</strong>, the thin protective layers that wrap around the brain and spinal cord. Because it grows from this lining rather than from brain tissue itself, it's often described as a tumour "on" the brain rather than "in" it. It's still classed as a brain tumour.</p>`],
 ["How common are meningiomas?",`<p>Meningiomas are the most common primary tumour inside the skull in adults [icm]. In the largest US cancer registry, they made up about 41% of all primary brain and central nervous system tumours [cbtrus]. They're more common in women and become more common with age; the median age at diagnosis is around 65 [huntoon]. The estimated lifetime risk of developing one is about 1% [huntoon].</p>`],
-["Is a meningioma cancer?",`<p>Most are not. About 80% are graded as WHO grade 1, the lowest grade, and only about 1.5% are grade 3, the most aggressive type [icm]. Read more in <a href="#guide-meningioma-grades-benign-or-malignant">Meningioma grades: benign or malignant?</a></p>`],
+["Is a meningioma cancer?",`<p>Most are not. About 80% are graded as WHO grade 1, the lowest grade, and only about 1.5% are grade 3, the most aggressive type [icm]. Read more in <a href="/resources/patient-guides/meningioma-grades-benign-or-malignant/">Meningioma grades: benign or malignant?</a></p>`],
 ["What causes a meningioma?",`<p>For most people there's no clear cause. Known risk factors include older age, female sex, radiation therapy to the head (especially in childhood) and a rare inherited condition called neurofibromatosis type 2 (NF2) [mayo]. Meningiomas aren't usually inherited.</p>`],
-["How are meningiomas found?",`<p>Many cause no symptoms and are found by chance on a brain scan done for another reason [mayo]. Others are found because of symptoms such as headaches, seizures or vision changes. See <a href="#guide-meningioma-symptoms">Meningioma symptoms</a>.</p>`]],
+["How are meningiomas found?",`<p>Many cause no symptoms and are found by chance on a brain scan done for another reason [mayo]. Others are found because of symptoms such as headaches, seizures or vision changes. See <a href="/resources/patient-guides/meningioma-symptoms/">Meningioma symptoms</a>.</p>`]],
 refs:["icm","cbtrus","huntoon","mayo"],
 q:["What type and grade is my meningioma?","Where exactly is it, and is it pressing on anything?","Does it need treatment now, or monitoring?"]},
 
@@ -427,7 +428,7 @@ q:["Why are you recommending monitoring (or treatment) for me?","How often will 
 {slug:"meningioma-treatment-options",cat:"Brain tumours",kw:"meningioma treatment",title:"Meningioma treatment options",
 sum:"Treatment ranges from monitoring to surgery and radiation. The right choice depends on the tumour and on you.",
 s:[
-["The main options",`<p>Management depends heavily on the tumour's location, grade and symptoms [yarabarla]:</p><ul><li><strong>Active monitoring</strong> with regular MRI scans, often for small, symptom-free tumours. See <a href="#guide-when-should-a-meningioma-be-removed">When should a meningioma be removed?</a></li><li><strong>Surgery</strong> to remove as much of the tumour as is safely possible. For tumours in accessible locations, complete removal is the standard of care [huntoon].</li><li><strong>Stereotactic radiosurgery</strong>, a highly focused single or multi-session radiation treatment, often for smaller tumours or those in hard-to-reach places.</li><li><strong>Radiation therapy after surgery</strong>, for example when some tumour remains or for higher-grade meningiomas [nyu].</li></ul>`],
+["The main options",`<p>Management depends heavily on the tumour's location, grade and symptoms [yarabarla]:</p><ul><li><strong>Active monitoring</strong> with regular MRI scans, often for small, symptom-free tumours. See <a href="/resources/patient-guides/when-should-a-meningioma-be-removed/">When should a meningioma be removed?</a></li><li><strong>Surgery</strong> to remove as much of the tumour as is safely possible. For tumours in accessible locations, complete removal is the standard of care [huntoon].</li><li><strong>Stereotactic radiosurgery</strong>, a highly focused single or multi-session radiation treatment, often for smaller tumours or those in hard-to-reach places.</li><li><strong>Radiation therapy after surgery</strong>, for example when some tumour remains or for higher-grade meningiomas [nyu].</li></ul>`],
 ["How effective is radiosurgery?",`<p>For benign meningiomas, an international guideline reported 10-year tumour control rates ranging from 71% to 100% across studies, with generally low rates of side effects [isrs]. Radiosurgery controls growth rather than removing the tumour, so you'll still need follow-up scans.</p>`],
 ["Can a meningioma be treated without surgery?",`<p>Yes, in many cases. Monitoring or radiosurgery may be suitable, depending on the tumour's size and location. Medicines don't usually shrink meningiomas, but they can help manage symptoms such as seizures or swelling.</p>`],
 ["Who treats meningiomas?",`<p>Neurosurgeons lead most meningioma care, often with radiation oncologists, neurologists and neuro-radiologists in a multidisciplinary team. Your GP can refer you.</p>`]],
@@ -455,4 +456,4 @@ s:[
 refs:["nyu","utah"],
 q:["When can I drive, fly and return to work?","Which symptoms should I report straight away?","How often will I need follow-up scans?"]}
 );
-window.SF_GUIDE_CATS.push("Brain tumours");
+SF_GUIDE_CATS.push("Brain tumours");

@@ -1,6 +1,7 @@
+import type { Hub, Source } from "./types";
 /* SurgeonFinder.co — Surgical statistics hubs (link-bait data pages).
    Every figure is taken from the cited source. Sources checked 16 Nov 2026. */
-window.SF_SOURCES = {
+export const SF_SOURCES: Record<string, Source> = {
   who_lbp:{t:"World Health Organization. Low back pain — fact sheet (19 June 2023)",u:"https://www.who.int/news-room/fact-sheets/detail/low-back-pain"},
   who_sci:{t:"World Health Organization. Spinal cord injury — fact sheet",u:"https://www.who.int/news-room/fact-sheets/detail/spinal-cord-injury"},
   dewan:{t:"Dewan MC et al. Estimating the global incidence of traumatic brain injury. J Neurosurg. 2019;130(4):1080–1097",u:"https://pubmed.ncbi.nlm.nih.gov/29701556/"},
@@ -24,7 +25,7 @@ window.SF_SOURCES = {
   shoulder_life:{t:"Luime JJ et al. Prevalence and incidence of shoulder pain in the general population; a systematic review. Scand J Rheumatol. 2004;33(2):73–81",u:"https://pubmed.ncbi.nlm.nih.gov/15163107/"}
 };
 
-window.SF_HUBS = [
+export const SF_HUBS: Hub[] = [
 {slug:"spine",region:"Back & spine",icon:"spine",title:"Back & spine statistics",
  hero:{n:"619 million",t:"people worldwide were living with low back pain in 2020",src:"who_lbp"},
  intro:"Low back pain is the world's leading cause of disability. Most of it is managed without surgery, while serious spinal injuries affect millions of people for life.",
