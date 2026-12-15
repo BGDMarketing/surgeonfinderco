@@ -50,6 +50,9 @@ export default function FooterView() {
                 <Link href="/referrals/network/">Referral network</Link>
               </li>
               <li>
+                <Link href="/advertise/">Advertise with us</Link>
+              </li>
+              <li>
                 <Link href="/education/">Learn &amp; Train</Link>
               </li>
               <li>

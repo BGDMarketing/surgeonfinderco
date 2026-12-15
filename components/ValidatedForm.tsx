@@ -31,7 +31,7 @@ function collect(form: HTMLFormElement) {
   return out;
 }
 
-const KIND = { refForm: "referrer_interest", claimForm: "claim", enquiryForm: "enquiry", referralForm: "referral", checklistForm: "checklist" } as const;
+const KIND = { refForm: "referrer_interest", claimForm: "claim", enquiryForm: "enquiry", referralForm: "referral", checklistForm: "checklist", advertiseForm: "advertise" } as const;
 export type FormName = keyof typeof KIND;
 
 export default function ValidatedForm({ name, done, doneClassName = "notice notice--success", profileId, target, children }: {
@@ -57,13 +57,18 @@ export default function ValidatedForm({ name, done, doneClassName = "notice noti
     setBusy(true); setError("");
     const hp = ((e.currentTarget as HTMLDivElement).querySelector<HTMLInputElement>("input[name=website]")?.value) || "";
     try {
-      const res = await fetch("/api/submit/", {
+      const res = await fetch(name === "advertiseForm" ? "/api/checkout/" : "/api/submit/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: KIND[name], target: target || profileId, fields: collect(form), hp }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) { setError(json.error || "Something went wrong. Please try again."); return; }
+      if (name === "advertiseForm" && json.url) {
+        track("advertise_checkout_start", { plan: (form.querySelector("input[name=aPlanPick]:checked") as HTMLInputElement)?.value || "" });
+        window.location.href = json.url; // Stripe Checkout
+        return;
+      }
       if (name === "enquiryForm") track("enquiry_submit_success", { profile_id: profileId, enquiry_type: slugify((form.querySelector("#eType") as HTMLSelectElement)?.value || "") });
       if (name === "claimForm") track("profile_claim_complete", { specialty_id: slugify((form.querySelector("#cSpec") as HTMLSelectElement)?.value || "") });
       if (name === "referralForm") track("referral_handoff_success", { practice_id: target, status: "received" });
@@ -87,7 +92,7 @@ export default function ValidatedForm({ name, done, doneClassName = "notice noti
         </div>
         {children}
         {error && <div className="notice notice--warn" role="alert" style={{ marginTop: "var(--s2)" }}><p style={{ margin: 0 }}>{error}</p></div>}
-        {busy && <p className="small muted" role="status" style={{ marginTop: "8px" }}>Sending…</p>}
+        {busy && <p className="small muted" role="status" style={{ marginTop: "8px" }}>{name === "advertiseForm" ? "Opening secure payment…" : "Sending…"}</p>}
       </div>
       <div ref={doneRef} className={doneClassName} hidden={!sent} style={sent ? undefined : { display: "none" }} tabIndex={-1}>{done}</div>
     </>

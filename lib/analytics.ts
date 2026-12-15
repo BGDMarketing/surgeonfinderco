@@ -11,6 +11,7 @@ const ALLOWED: Record<string, string[]> = {
   course_partner_click: ["partner_id", "category"],
   supplier_lead_submit: ["partner_id", "category"],
   referral_handoff_success: ["practice_id", "status"],
+  advertise_checkout_start: ["plan"],
 };
 
 export function track(ev: string, props: Record<string, unknown> = {}) {

@@ -47,11 +47,20 @@ export async function listSubmissions(kind?: string, limit = 200): Promise<Submi
   return rows as unknown as Submission[];
 }
 
-export const STATUSES = ["new", "acknowledged", "contacted", "closed"];
+export const STATUSES = ["new", "acknowledged", "contacted", "closed", "awaiting payment", "paid", "live", "payment failed", "cancelled"];
 
 export async function setStatus(id: string, status: string) {
   if (!STATUSES.includes(status)) return;
   const { q, ready } = sql();
   await ready;
   await q`update submissions set status = ${status} where id = ${id}`;
+}
+
+/** Merge extra keys (e.g. Stripe IDs) into a submission's data and optionally set its status. */
+export async function updateSubmission(id: string, patch: Record<string, unknown>, status?: string) {
+  if (!id) return;
+  const { q, ready } = sql();
+  await ready;
+  if (status && STATUSES.includes(status)) await q`update submissions set data = data || ${JSON.stringify(patch)}::jsonb, status = ${status} where id = ${id}`;
+  else await q`update submissions set data = data || ${JSON.stringify(patch)}::jsonb where id = ${id}`;
 }

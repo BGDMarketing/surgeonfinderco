@@ -62,3 +62,20 @@ Set these in Vercel → Project → Settings → Environment Variables:
 - Referral network: `lib/referral-network.ts` (placeholders — set `placeholder: false` for real practices so they appear in the sitemap and Google).
 - Topic hubs and city pages: `lib/hubs-data.ts`. City pages are `noindex` until `CITY_PAGES_INDEXABLE` is set to `true`.
 - New guides: `lib/guides-extra.ts`.
+
+## Paid listings and ad space (December 2026)
+
+`/advertise/` sells listings to surgeons, practices and surgical product/service businesses: **$300/month or $1,200/year (AUD)**.
+The form saves the application (admin → "Paid listing / ad"), then sends the buyer to Stripe Checkout for a recurring subscription.
+
+| Variable | Purpose |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_…` for testing, `sk_live_…` for real payments) |
+| `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook below |
+| `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY` | Optional Price IDs; without them the built-in $300/month and $1,200/year prices are used |
+| `STRIPE_CURRENCY` | Optional, defaults to `aud` |
+| `STRIPE_PORTAL_URL` | Optional Stripe customer-portal login link, shown to advertisers to manage or cancel |
+
+Stripe → Developers → Webhooks → add endpoint `https://www.surgeonfinder.co/api/stripe-webhook/` with events
+`checkout.session.completed`, `invoice.payment_failed`, `customer.subscription.deleted`.
+Statuses then update automatically: awaiting payment → paid → (set "live" by hand once published) → payment failed / cancelled.

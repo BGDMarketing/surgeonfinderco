@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch { return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 }); }
 
   const kind = body.kind as FormKind;
-  if (!kind || !(kind in FORM_RULES)) return NextResponse.json({ ok: false, error: "Unknown form." }, { status: 400 });
+  if (!kind || !(kind in FORM_RULES) || kind === "advertise") return NextResponse.json({ ok: false, error: "Unknown form." }, { status: 400 });
   // Honeypot: bots fill the hidden field; pretend success.
   if (body.hp) return NextResponse.json({ ok: true });
 

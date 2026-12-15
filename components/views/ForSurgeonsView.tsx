@@ -131,7 +131,7 @@ export default function ForSurgeonsView() {
             </table>
           </div>
           <p className="small muted" style={{ marginTop: "12px" }}>
-            Pricing to be confirmed. Pay-per-referral or fee-sharing arrangements are not offered.
+            Sponsored placement is $300/month or $1,200/year — <Link href="/advertise/">see advertising options</Link>. Pay-per-referral or fee-sharing arrangements are not offered.
           </p>
         </div>
       </section>

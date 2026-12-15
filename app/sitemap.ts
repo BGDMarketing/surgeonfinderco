@@ -6,7 +6,7 @@ import { REFERRAL_PARTNERS, referralPartnerPath } from "@/lib/referral-network";
 
 /* Sample (fictional) surgeon profiles and placeholder referral partners are left out until real practices are listed. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/find-a-surgeon/", "/for-patients/", "/referrals/", "/for-surgeons/", "/education/", "/products/", "/lifestyle/", "/resources/", "/stats/", "/listing-policy/", "/editorial-policy/", "/privacy/", "/contact/"];
+  const pages = ["/", "/find-a-surgeon/", "/for-patients/", "/referrals/", "/for-surgeons/", "/advertise/", "/education/", "/products/", "/lifestyle/", "/resources/", "/stats/", "/listing-policy/", "/editorial-policy/", "/privacy/", "/contact/"];
   const realPartners = REFERRAL_PARTNERS.filter((p) => !p.placeholder);
   const paths = [
     ...pages,
