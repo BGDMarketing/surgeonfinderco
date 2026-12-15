@@ -6,17 +6,17 @@ import crypto from "node:crypto";
      STRIPE_WEBHOOK_SECRET   whsec_… from the webhook endpoint pointing at /api/stripe-webhook/
      STRIPE_PRICE_MONTHLY    optional — a Price ID (price_…) to use instead of the built-in $300/month
      STRIPE_PRICE_YEARLY     optional — a Price ID to use instead of the built-in $1,200/year
-     STRIPE_CURRENCY         optional — defaults to "aud" (only used for the built-in prices)
+     STRIPE_CURRENCY         optional — defaults to "usd" (only used for the built-in prices)
      STRIPE_PORTAL_URL       optional — Stripe customer portal login link, shown to advertisers so they can manage or cancel */
 
 export const stripeConfigured = () => !!process.env.STRIPE_SECRET_KEY;
-export const CURRENCY = (process.env.STRIPE_CURRENCY || "aud").toLowerCase();
+export const CURRENCY = (process.env.STRIPE_CURRENCY || "usd").toLowerCase();
 export const portalUrl = () => process.env.STRIPE_PORTAL_URL || "";
 
 export type PlanId = "monthly" | "yearly";
 export const PLANS: Record<PlanId, { label: string; amount: number; interval: "month" | "year"; priceEnv: string; blurb: string }> = {
-  monthly: { label: "Monthly", amount: 300, interval: "month", priceEnv: "STRIPE_PRICE_MONTHLY", blurb: "$300 / month · cancel any time" },
-  yearly: { label: "Annual", amount: 1200, interval: "year", priceEnv: "STRIPE_PRICE_YEARLY", blurb: "$1,200 / year · saves $2,400 vs monthly" },
+  monthly: { label: "Monthly", amount: 300, interval: "month", priceEnv: "STRIPE_PRICE_MONTHLY", blurb: "US$300 / month · cancel any time" },
+  yearly: { label: "Annual", amount: 1200, interval: "year", priceEnv: "STRIPE_PRICE_YEARLY", blurb: "US$1,200 / year · saves US$2,400 vs monthly" },
 };
 export const isPlan = (p: unknown): p is PlanId => p === "monthly" || p === "yearly";
 

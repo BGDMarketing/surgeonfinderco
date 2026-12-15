@@ -65,15 +65,15 @@ Set these in Vercel → Project → Settings → Environment Variables:
 
 ## Paid listings and ad space (December 2026)
 
-`/advertise/` sells listings to surgeons, practices and surgical product/service businesses: **$300/month or $1,200/year (AUD)**.
+`/advertise/` sells listings to surgeons, practices and surgical product/service businesses: **US$300/month or US$1,200/year (USD)**.
 The form saves the application (admin → "Paid listing / ad"), then sends the buyer to Stripe Checkout for a recurring subscription.
 
 | Variable | Purpose |
 | --- | --- |
 | `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_…` for testing, `sk_live_…` for real payments) |
 | `STRIPE_WEBHOOK_SECRET` | Signing secret of the webhook below |
-| `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY` | Optional Price IDs; without them the built-in $300/month and $1,200/year prices are used |
-| `STRIPE_CURRENCY` | Optional, defaults to `aud` |
+| `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY` | Optional Price IDs; without them the built-in US$300/month and US$1,200/year prices are used |
+| `STRIPE_CURRENCY` | Optional, defaults to `usd` |
 | `STRIPE_PORTAL_URL` | Optional Stripe customer-portal login link, shown to advertisers to manage or cancel |
 
 Stripe → Developers → Webhooks → add endpoint `https://www.surgeonfinder.co/api/stripe-webhook/` with events

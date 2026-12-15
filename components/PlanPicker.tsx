@@ -25,8 +25,8 @@ export default function PlanPicker() {
       <legend style={{ fontWeight: 600, marginBottom: 8 }}>Billing plan</legend>
       <input type="hidden" id="aPlan" value={plan} readOnly />
       <div className="grid grid--2">
-        {opt("monthly", "Monthly", "$300 / month", "Billed monthly · cancel any time")}
-        {opt("yearly", "Annual", "$1,200 / year", "Billed yearly · works out at $100 / month")}
+        {opt("monthly", "Monthly", "US$300 / month", "Billed monthly · cancel any time")}
+        {opt("yearly", "Annual", "US$1,200 / year", "Billed yearly · works out at US$100 / month")}
       </div>
     </fieldset>
   );

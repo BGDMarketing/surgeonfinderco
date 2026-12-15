@@ -15,8 +15,8 @@ export default function AdvertiseView() {
             surgical practices and businesses offering surgical products, services and solutions.
           </p>
           <div className="btn-row">
-            <Link href="/advertise/?plan=monthly#apply" className="btn btn--primary">Get listed — $300/month</Link>
-            <Link href="/advertise/?plan=yearly#apply" className="btn btn--onnavy">Pay yearly — $1,200/year</Link>
+            <Link href="/advertise/?plan=monthly#apply" className="btn btn--primary">Get listed — US$300/month</Link>
+            <Link href="/advertise/?plan=yearly#apply" className="btn btn--onnavy">Pay yearly — US$1,200/year</Link>
           </div>
         </div>
       </div>
@@ -55,20 +55,20 @@ export default function AdvertiseView() {
         <div className="container">
           <div className="section-head">
             <h2>Pricing</h2>
-            <p className="muted">One plan, two ways to pay. Prices in Australian dollars.</p>
+            <p className="muted">One plan, two ways to pay. All prices are in US dollars (USD).</p>
           </div>
           <div className="grid grid--2">
             <div className="card">
               <h3>Monthly</h3>
-              <p style={{ fontSize: 34, fontWeight: 700, margin: "8px 0" }}>$300<span className="muted" style={{ fontSize: 16, fontWeight: 400 }}> / month</span></p>
+              <p style={{ fontSize: 34, fontWeight: 700, margin: "8px 0" }}>US$300<span className="muted" style={{ fontSize: 16, fontWeight: 400 }}> / month</span></p>
               <p className="muted">Billed monthly. Cancel any time; your listing stays live until the end of the paid month.</p>
               <Link href="/advertise/?plan=monthly#apply" className="btn btn--navy">Choose monthly</Link>
             </div>
             <div className="card card--feature">
-              <span className="tag">Best value — save $2,400</span>
+              <span className="tag">Best value — save US$2,400</span>
               <h3>Annual</h3>
-              <p style={{ fontSize: 34, fontWeight: 700, margin: "8px 0" }}>$1,200<span className="muted" style={{ fontSize: 16, fontWeight: 400 }}> / year</span></p>
-              <p className="muted">Billed once a year — works out at $100 a month.</p>
+              <p style={{ fontSize: 34, fontWeight: 700, margin: "8px 0" }}>US$1,200<span className="muted" style={{ fontSize: 16, fontWeight: 400 }}> / year</span></p>
+              <p className="muted">Billed once a year — works out at US$100 a month.</p>
               <Link href="/advertise/?plan=yearly#apply" className="btn btn--primary">Choose annual</Link>
             </div>
           </div>
@@ -168,7 +168,7 @@ export default function AdvertiseView() {
               <button className="btn btn--navy" type="submit" style={{ marginTop: "var(--s3)" }}>
                 Continue to secure payment
               </button>
-              <p className="small muted" style={{ marginTop: 8 }}>Payments processed by Stripe. Have a promo code? Add it on the payment page.</p>
+              <p className="small muted" style={{ marginTop: 8 }}>Payments processed by Stripe and charged in USD. Have a promo code? Add it on the payment page.</p>
             </form>
           </ValidatedForm>
         </div>
