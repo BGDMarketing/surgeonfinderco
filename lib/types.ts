@@ -11,6 +11,8 @@ export type Guide = {
   s: [string, string][];
   refs?: string[];
   q: string[];
+  /** Display date of last update, e.g. "15 Dec 2026" (defaults to 16 Nov 2026). */
+  updated?: string;
 };
 
 export type Stat = { n: string; t: string; src: string };

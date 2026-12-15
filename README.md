@@ -45,3 +45,20 @@ The old SiteGround FTP workflow has been removed.
 - Search and forms are prototype only and send no data.
 - Every guide is marked "Clinical review pending" until reviewed by a doctor.
 - See the in-site **Build notes** page (`/build-notes/`) for integrations, SEO and compliance checkpoints.
+
+## Forms, referrals and admin (December 2026)
+
+All forms post to `/api/submit/`, which validates them, saves them to Postgres and sends email through Resend.
+Set these in Vercel → Project → Settings → Environment Variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection string (e.g. Neon from the Vercel Marketplace). The table is created automatically. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Resend API key and a sender on a verified domain, e.g. `SurgeonFinder <hello@surgeonfinder.co>` |
+| `ADMIN_EMAIL` | Where copies of every submission go |
+| `ADMIN_PASSWORD` (`ADMIN_USER`, default `admin`) | Login for `/admin/`, which lists submissions and lets you set their status |
+| `REFERRAL_EMAIL_RN1` … `RN4` | Each referral-network practice's inbox (see `lib/referral-network.ts`) |
+
+- Referral network: `lib/referral-network.ts` (placeholders — set `placeholder: false` for real practices so they appear in the sitemap and Google).
+- Topic hubs and city pages: `lib/hubs-data.ts`. City pages are `noindex` until `CITY_PAGES_INDEXABLE` is set to `true`.
+- New guides: `lib/guides-extra.ts`.

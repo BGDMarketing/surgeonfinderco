@@ -145,9 +145,7 @@ export default function ForSurgeonsView() {
             done={
               <>
                 <p style={{ margin: "0" }}>
-                  <strong>Prototype: no data sent.</strong> Live: identity verification (e.g. a document check service) and an automated
-                  registration check would follow before your profile is published.
-                </p>
+                  <strong>Claim request received.</strong> We'll check your details against the Ahpra public register and email you to confirm ownership of the profile.</p>
               </>
             }
           >

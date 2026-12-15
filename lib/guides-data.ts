@@ -1,3 +1,4 @@
+import { EXTRA_GUIDES, EXTRA_REFS } from "./guides-extra";
 import type { Guide, Source } from "./types";
 /* SurgeonFinder.co patient guide library — original drafts, awaiting clinical review.
    Each guide: slug, cat, title, sum (summary), urgent (optional red-flag notice), s (sections: [heading, html]), q (questions to ask). */
@@ -141,7 +142,7 @@ s:[
 refs:["oi_meniscus", "oi_menrepair", "acsqhc"],
 q:["Is my tear repairable?","What are the trade-offs between repair and trimming?","What restrictions will I have afterwards?"]},
 
-{slug:"sports-medicine",cat:"Sports injuries",title:"What is sports medicine?",
+{slug:"sports-medicine",cat:"Sports injuries",title:"What is sports medicine? Sport physicians vs orthopaedic surgeons",
 sum:"Sports medicine covers the prevention and treatment of injuries from exercise and sport, often without surgery.",
 s:[
 ["Who's involved",`<ul><li><strong>Sport and exercise physicians:</strong> specialist doctors who diagnose musculoskeletal injuries and treat and prevent injuries related to physical activity [acsep].</li><li><strong>Physiotherapists</strong> and exercise physiologists, who lead rehabilitation.</li><li><strong>Orthopaedic surgeons</strong>, when an operation may be needed.</li><li>Podiatrists, dietitians and psychologists, as part of a wider team.</li></ul>`],
@@ -151,7 +152,7 @@ refs:["acsep"],
 q:["Do I need a specialist, or can a physio manage this?","How should I adjust my training while I recover?"]},
 
 /* ===================== SHOULDER ===================== */
-{slug:"shoulder-bursitis",cat:"Shoulder",title:"Shoulder bursitis: symptoms and treatment",
+{slug:"shoulder-bursitis",cat:"Shoulder",title:"Subacromial (shoulder) bursitis: symptoms and treatment",
 sum:"Bursitis is a common cause of pain when lifting the arm. Most people get better without surgery.",
 s:[
 ["What it is",`<p>A bursa is a small fluid-filled sac that reduces friction. In the shoulder, the subacromial bursa can become irritated and inflamed, often together with rotator cuff tendinitis or impingement [oi_imping].</p>`],
@@ -457,3 +458,7 @@ refs:["nyu","utah"],
 q:["When can I drive, fly and return to work?","Which symptoms should I report straight away?","How often will I need follow-up scans?"]}
 );
 SF_GUIDE_CATS.push("Brain tumours");
+
+/* December 2026 content plan additions */
+Object.assign(SF_GUIDE_REFS, EXTRA_REFS);
+SF_GUIDES.push(...EXTRA_GUIDES.map((g) => ({ ...g, updated: "15 Dec 2026" })));

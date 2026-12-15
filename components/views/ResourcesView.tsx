@@ -1,6 +1,7 @@
 // Converted from the original prototype markup.
 import Link from "next/link";
 import ResourceTabs from "@/components/ResourceTabs";
+import { TOPIC_HUBS, hubPathTopic } from "@/lib/hubs-data";
 
 export default function ResourcesView() {
   return (
@@ -20,6 +21,15 @@ export default function ResourcesView() {
       </div>
       <section className="section" style={{ paddingTop: "var(--s4)" }}>
         <div className="container">
+          <h2>Start with a topic</h2>
+          <div className="grid grid--2" style={{ marginBottom: "var(--s4)" }}>
+            {TOPIC_HUBS.map((h) => (
+              <article key={h.slug} className="card">
+                <h3 style={{ marginTop: 0 }}><Link href={hubPathTopic(h.slug)}>{h.h1}</Link></h3>
+                <p className="small" style={{ marginBottom: 0 }}>{h.description}</p>
+              </article>
+            ))}
+          </div>
           <ResourceTabs />
         </div>
       </section>

@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!s) return {};
   return {
     title: `${s.name} — Sample profile`,
+    robots: { index: false, follow: true },
     description: `${s.title} in ${s.loc}. Sample profile: registration status, scope of practice, consultation options and practice locations.`,
     alternates: { canonical: surgeonPath(s) },
   };
@@ -89,8 +90,8 @@ export default async function ProfilePage({ params }: Props) {
         <aside className="sticky-col" aria-labelledby="enq-h">
           <div className="box" style={{ borderColor: "var(--sf-teal)", boxShadow: "var(--sf-shadow)" }}>
             <h2 id="enq-h">Contact the practice</h2>
-            <p className="small">Send a short enquiry. The practice will respond directly — this is <strong>not a confirmed booking</strong>.</p>
-            <ValidatedForm name="enquiryForm" profileId={s.id} done={<p style={{ margin: 0 }}><strong>Prototype: enquiry not sent.</strong> In the live site, the practice would receive your contact details and you&apos;d get a confirmation email explaining expected response times.</p>}>
+            <p className="small"><strong>This is a sample profile.</strong> Your enquiry goes to the SurgeonFinder team, who will help you find a suitable surgeon in your area — it is <strong>not a booking</strong>.</p>
+            <ValidatedForm name="enquiryForm" profileId={s.id} done={<p style={{ margin: 0 }}><strong>Enquiry sent.</strong> Our team will be in touch by email. This is not a confirmed booking.</p>}>
               <form noValidate>
                 <div className="form-grid">
                   <div className="field" data-req=""><label htmlFor="eName">Your name</label><input id="eName" name="name" type="text" autoComplete="name" required /><span className="error-msg">Please enter your name.</span></div>

@@ -13,8 +13,8 @@ export default function ReferralsView() {
             Find suitable specialists, see each practice's referral requirements, and hand off referrals through a secure clinical pathway.
           </p>
           <div className="btn-row">
-            <Link href="/find-a-surgeon/" className="btn btn--primary">
-              Find a specialist
+            <Link href="/referrals/network/" className="btn btn--primary">
+              Send a referral
             </Link>
             <Link href="/referrals/#referral-interest" className="btn btn--onnavy">
               Register as a referrer
@@ -56,23 +56,19 @@ export default function ReferralsView() {
           <div>
             <h2>Clinical details stay in clinical systems</h2>
             <p>
-              Referral letters and patient information contain sensitive health information. They will never be collected through ordinary
-              web forms or shared with analytics or advertising tools.
-            </p>
+              Referral letters and clinical details contain sensitive health information. They are never collected through web forms or shared with analytics or advertising tools — only the patient's name, phone number, a reason category and urgency are sent, with the patient's agreement.</p>
             <div className="notice notice--warn">
               <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <use href="#i-lock"></use>
               </svg>
               <p style={{ margin: "0" }}>
-                <strong>Secure referral sending is not yet available.</strong> Until it launches, please use your existing secure messaging
-                system (for example, your practice's secure messaging provider) to send referrals to the practice directly.
-              </p>
+                <strong>Referral notices are now open</strong> for surgeons in our <Link href="/referrals/network/">referral network</Link>. The form shares only contact details, a reason and urgency; please keep sending the referral letter itself through your secure messaging system.</p>
             </div>
           </div>
           <div className="box" id="referral-interest" style={{ margin: "0" }}>
-            <h3>Register your interest as a referrer</h3>
+            <h3>Register as a referrer</h3>
             <p className="small">
-              We'll contact you when secure referrals launch. Professional contact details only — <strong>no patient information</strong>.
+              We'll let you know when new surgeons join the referral network. Professional contact details only — <strong>no patient information</strong>.
             </p>
             <ValidatedForm
               name="refForm"
@@ -80,8 +76,7 @@ export default function ReferralsView() {
               done={
                 <>
                   <p style={{ margin: "0" }}>
-                    <strong>Prototype: nothing was sent.</strong> The live form would add you to the referrer waitlist and send a
-                    confirmation.
+                    <strong>Thanks — you're registered.</strong> We'll be in touch about the referral network and new surgeons as they join.
                   </p>
                 </>
               }

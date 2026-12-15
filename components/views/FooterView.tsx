@@ -47,6 +47,9 @@ export default function FooterView() {
                 <Link href="/referrals/">Referrals</Link>
               </li>
               <li>
+                <Link href="/referrals/network/">Referral network</Link>
+              </li>
+              <li>
                 <Link href="/education/">Learn &amp; Train</Link>
               </li>
               <li>
@@ -96,7 +99,7 @@ export default function FooterView() {
           <p style={{ margin: "0" }}>
             Listing on SurgeonFinder.co is not an endorsement. Sponsored placements are labelled and do not indicate clinical quality.
           </p>
-          <p style={{ margin: "0" }}>© 2026 SurgeonFinder.co · Prototype</p>
+          <p style={{ margin: "0" }}>© 2026 SurgeonFinder.co</p>
         </div>
       </div>
     </footer>

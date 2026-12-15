@@ -8,6 +8,7 @@ import FooterView from "@/components/views/FooterView";
 import ProtoBannerView from "@/components/views/ProtoBannerView";
 import MobileCtaView from "@/components/views/MobileCtaView";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 
 // Self-hosted font files (the prototype loaded these from Google Fonts). Latin subset, OFL licensed.
 const montserrat = localFont({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FooterView />
         <MobileCtaView />
         <LegacyHashRedirect />
+        <Analytics />
       </body>
     </html>
   );
