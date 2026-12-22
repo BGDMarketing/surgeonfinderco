@@ -41,6 +41,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className={`${montserrat.variable} ${openSans.variable}`}>
+      <head>
+        {/* Google AdSense. The matching seller line is in public/ads.txt. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4176965706668961"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Sprite />
