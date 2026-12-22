@@ -13,7 +13,7 @@ export default function PartnerCards({ items }: { items: PartnerCardData[] }) {
           <h3 style={{ fontSize: "20px" }}>{c.title}</h3>
           <p className="small">{c.text}</p>
           <p className="small muted" style={{ margin: 0 }}>{c.meta}</p>
-          <PartnerLink href={c.href || "/build-notes/"} id={c.id} cat={c.cat}>{c.cta}</PartnerLink>
+          <PartnerLink href={c.href || "/contact/"} id={c.id} cat={c.cat}>{c.cta}</PartnerLink>
         </article>
       ))}
     </>

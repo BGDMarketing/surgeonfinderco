@@ -24,6 +24,7 @@ export default async function AdminPage({ searchParams }: Props) {
   return (
     <section className="section"><div className="container">
       <h1>Submissions</h1>
+      <p className="small"><a href="/admin/build-notes/">Build notes</a></p>
       <div className="box small">
         <strong>Setup:</strong> database {dbConfigured() ? "connected" : "NOT connected (set DATABASE_URL)"} · email {emailConfigured() ? "connected" : "NOT connected (set RESEND_API_KEY and EMAIL_FROM)"} · admin copy to {process.env.ADMIN_EMAIL || "— (set ADMIN_EMAIL)"}
         <br />Referral inboxes: {REFERRAL_PARTNERS.map((p) => `${p.name}: ${partnerInbox(p) ? "set" : "not set"}`).join(" · ")}

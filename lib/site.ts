@@ -51,7 +51,7 @@ export function legacyHashToPath(h: string): string | null {
   if (h === "article-sample") return ARTICLE_SAMPLE_PATH;
   if (h === "claim") return "/for-surgeons/#claim";
   if (h === "referral-interest") return "/referrals/#referral-interest";
-  const pages = ["find-a-surgeon", "for-patients", "referrals", "for-surgeons", "education", "products", "lifestyle", "resources", "stats", "listing-policy", "editorial-policy", "privacy", "contact", "sign-in", "build-notes", "advertise"];
+  const pages = ["find-a-surgeon", "for-patients", "referrals", "for-surgeons", "education", "products", "lifestyle", "resources", "stats", "listing-policy", "editorial-policy", "privacy", "contact", "sign-in", "advertise"];
   return pages.includes(h) ? `/${h}/` : null;
 }
 

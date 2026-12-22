@@ -172,7 +172,7 @@ function Results({ params }: { params: Params }) {
           <p>Profiles that meet every criterion you chose are highlighted as <strong>Matches your search</strong>, with the reasons listed. Profiles that meet some criteria appear under <strong>Partial matches</strong>, ordered by how many they meet, with the missing ones shown. Matching uses factual details only (specialty, procedures, location, consultation options, languages and verification status), never reviews, outcomes or payment. Up to one <strong>Sponsored</strong> listing may appear at the top; it is a paid placement, is always labelled, and must still match your search. Payment does not affect organic ordering and is not an indication of clinical quality. <Link href="/listing-policy/">Listing policy</Link></p>
         </details>
         <div>{body}</div>
-        <div className="notice notice--warn small" style={{ marginTop: "var(--s3)" }}><svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><use href="#i-info" /></svg><p style={{ margin: 0 }}><strong>Prototype data.</strong> These are fictional sample profiles used to demonstrate the layout. A live build requires a verified practitioner data source (see build notes).</p></div>
+        <div className="notice notice--warn small" style={{ marginTop: "var(--s3)" }}><svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><use href="#i-info" /></svg><p style={{ margin: 0 }}><strong>Prototype data.</strong> These are fictional sample profiles used to demonstrate the layout. A live build requires a verified practitioner data source.</p></div>
       </div>
     </div>
   );

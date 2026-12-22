@@ -75,9 +75,6 @@ export default function FooterView() {
               <li>
                 <Link href="/contact/">Corrections</Link>
               </li>
-              <li>
-                <Link href="/build-notes/">Accessibility</Link>
-              </li>
             </ul>
           </div>
           <div>

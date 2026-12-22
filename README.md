@@ -44,7 +44,7 @@ The old SiteGround FTP workflow has been removed.
 - All surgeon profiles and partners are fictional samples.
 - Search and forms are prototype only and send no data.
 - Every guide is marked "Clinical review pending" until reviewed by a doctor.
-- See the in-site **Build notes** page (`/build-notes/`) for integrations, SEO and compliance checkpoints.
+- See the **Build notes** page in the password-protected admin area (`/admin/build-notes/`) for integrations, SEO and compliance checkpoints.
 
 ## Forms, referrals and admin (December 2026)
 
