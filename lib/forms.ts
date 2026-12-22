@@ -2,11 +2,12 @@
    Only fields listed here are ever stored or emailed; anything else in a request is dropped. */
 
 export type FieldRule = { label: string; max: number; required?: boolean; email?: boolean; bool?: boolean; options?: string[] };
-export type FormKind = "referral" | "enquiry" | "claim" | "referrer_interest" | "checklist" | "advertise";
+export type FormKind = "referral" | "enquiry" | "claim" | "referrer_interest" | "checklist" | "contact" | "advertise";
 
 export const URGENCY = ["Routine (within 3 months)", "Soon (within 30 days)", "Prompt (within 7 days)"];
 export const AD_TYPES = ["Surgeon or surgical practice listing", "Surgical products, services or solutions business"];
 export const AD_PLANS = ["monthly", "yearly"];
+export const CONTACT_TOPICS = ["General question", "Correction to a profile or guide", "Privacy: see, correct or delete my information", "Accessibility feedback", "Listings and advertising"];
 export const REFERRER_ROLES = ["General practitioner", "Specialist", "Physiotherapist", "Other allied health", "Practice manager", "Nurse practitioner"];
 
 export const FORM_RULES: Record<FormKind, Record<string, FieldRule>> = {
@@ -50,6 +51,13 @@ export const FORM_RULES: Record<FormKind, Record<string, FieldRule>> = {
     clTopic: { label: "Topic", max: 80 },
     clConsent: { label: "Agreed to receive the checklist and occasional guide updates", max: 5, required: true, bool: true },
   },
+  contact: {
+    ctName: { label: "Name", max: 120, required: true },
+    ctEmail: { label: "Email", max: 160, required: true, email: true },
+    ctTopic: { label: "Topic", max: 80, required: true, options: CONTACT_TOPICS },
+    ctPage: { label: "Page or profile", max: 300 },
+    ctMsg: { label: "Message", max: 2000, required: true },
+  },
   advertise: {
     aType: { label: "Listing type", max: 80, required: true, options: AD_TYPES },
     aPlan: { label: "Billing plan", max: 10, required: true, options: AD_PLANS },
@@ -72,6 +80,7 @@ export const FORM_TITLES: Record<FormKind, string> = {
   claim: "Profile claim",
   referrer_interest: "Referrer registration",
   checklist: "Checklist sign-up",
+  contact: "Contact message",
   advertise: "Paid listing / ad",
 };
 

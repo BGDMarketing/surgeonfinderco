@@ -42,7 +42,7 @@ export const siteMetadata: Metadata = {
 /* Shared page shell for the two root layouts, app/(ads) and app/(private).
    Moving between two root layouts makes the browser do a full page load, so Google's ad script
    never carries over from an (ads) page to a (private) one. Pages that handle patient, referral
-   or enquiry details belong in (private). */
+   or enquiry details (including surgeon profiles, which have an enquiry form) belong in (private). */
 export default function SiteShell({ children, ads }: { children: ReactNode; ads: boolean }) {
   return (
     <html lang="en-AU" className={`${montserrat.variable} ${openSans.variable}`}>

@@ -31,7 +31,7 @@ function collect(form: HTMLFormElement) {
   return out;
 }
 
-const KIND = { refForm: "referrer_interest", claimForm: "claim", enquiryForm: "enquiry", referralForm: "referral", checklistForm: "checklist", advertiseForm: "advertise" } as const;
+const KIND = { refForm: "referrer_interest", claimForm: "claim", enquiryForm: "enquiry", referralForm: "referral", checklistForm: "checklist", contactForm: "contact", advertiseForm: "advertise" } as const;
 export type FormName = keyof typeof KIND;
 
 export default function ValidatedForm({ name, done, doneClassName = "notice notice--success", profileId, target, children }: {

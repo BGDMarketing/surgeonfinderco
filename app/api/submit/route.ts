@@ -67,7 +67,7 @@ export async function POST(req: Request) {
 
   if (emailConfigured()) {
     const admin = process.env.ADMIN_EMAIL;
-    const replyTo = (data.rEmail || data.eEmail || data.cEmail || data.rfEmail || data.clEmail) as string | undefined;
+    const replyTo = (data.rEmail || data.eEmail || data.cEmail || data.rfEmail || data.clEmail || data.ctEmail) as string | undefined;
 
     if (kind === "referral") {
       // Practice gets the details it needs to contact the patient; admin gets a notice without patient details.
@@ -101,6 +101,8 @@ export async function POST(req: Request) {
       });
     }
   }
+  // Never tell someone their message was sent if it was neither saved nor emailed.
+  if (kind === "contact" && !id && !emailed) return NextResponse.json({ ok: false, error: "We couldn't send your message. Please try again." }, { status: 500 });
   if (id && emailed) await markEmailed(id).catch(() => {});
 
   return NextResponse.json({ ok: true, id });
